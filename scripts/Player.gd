@@ -35,13 +35,23 @@ func _unhandled_input(event):
 				last_dir = dir
 				$MoveTimer.start()
 
+
+var _raycaster : RayCast2D:
+	get: return $RayCast2D;
+
 func move_tile(direction: Vector2):
-	$RayCast2D.target_position = direction * TILE_SIZE
-	$RayCast2D.force_raycast_update()
-	if !$RayCast2D.is_colliding():
+	_raycaster.target_position = direction * TILE_SIZE
+	_raycaster.force_raycast_update()
+	if !_raycaster.is_colliding():
 		position += direction * TILE_SIZE
 		moved.emit()
 		return true
+	
+	var other = _raycaster.get_collider();
+	var collidable = NodeUtils.get_child_of_type(other, ICollidable) as ICollidable;
+	if collidable: 
+		collidable.do_collide(self);
+	
 	return false
 
 func _on_MoveTimer_timeout():
