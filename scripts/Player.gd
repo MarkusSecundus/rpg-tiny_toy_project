@@ -29,6 +29,7 @@ func _ready():
 	position += Vector2.ONE * TILE_SIZE/2
 	# set timer interval according to the speed
 	_move_timer.wait_time = 1.0/speed
+	actual_position = position;
 
 func _unhandled_input(event):
 	for action in inputs:
@@ -41,12 +42,15 @@ func _unhandled_input(event):
 				_move_timer.start()
 
 
-var _current_move_tile_policy: Callable = _move_policy_simplistic;
+var actual_position : Vector2;
+var _current_move_animation_policy: Callable = _MOVE_ANIMATION_POLICY_TWEENED;
 func perform_tile_move_(direction: Vector2):
-	_current_move_tile_policy.call(direction);
+	actual_position += direction * TILE_SIZE; 
+	_current_move_animation_policy.call(actual_position);
 	moved.emit()
 
 func try_move_tile(direction: Vector2):
+	_raycaster.position = actual_position - self.position;
 	_raycaster.target_position = direction * TILE_SIZE
 	_raycaster.force_raycast_update()
 	if !_raycaster.is_colliding():
@@ -72,11 +76,19 @@ func _on_MoveTimer_timeout():
 	last_dir = Vector2.ZERO
 	_move_timer.stop()
 
-func _move_policy_simplistic(direction: Vector2)->void:
-	position += direction * TILE_SIZE
+func _MOVE_ANIMATION_POLICY_SIMPLE(target_position: Vector2)->void:
+	self.position = target_position;
+
+@export var movement_animation_speed_modifier : float = 1.0;
+
+var _current_movement_tween : Tween;
+func _MOVE_ANIMATION_POLICY_TWEENED(target_position: Vector2)->void:
+	if _current_movement_tween && _current_movement_tween.is_running(): 
+		_current_movement_tween.stop();
+	_current_movement_tween = create_tween();
+	_current_movement_tween.tween_property(self, "position", actual_position, 1.0*movement_animation_speed_modifier/speed)		
+	_current_movement_tween.set_ease(Tween.EASE_OUT_IN);
+	_current_movement_tween.set_trans(Tween.TRANS_ELASTIC);
 	
-func _move_policy_tweened(direction: Vector2)->void:
-	pass
-	
-func _move_policy_animated(direction: Vector2)->void:
+func _MOVE_ANIMATION_POLICY_ANIMATED(target_position: Vector2)->void:
 	pass
