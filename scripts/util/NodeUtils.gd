@@ -20,7 +20,7 @@ static func get_ancestor_of_type(node: Node, parent_type, recursive := false):
 	while node:
 		if is_instance_of(node, parent_type):
 			return node;
-		node = node.parent
+		node = node.get_parent()
 	return null;
 		
 static func get_ancestor_component_of_type(node: Node, component_type, recursive := false):
@@ -28,7 +28,7 @@ static func get_ancestor_component_of_type(node: Node, component_type, recursive
 	while node.parent:
 		var found = get_sibling_of_type(node, component_type)
 		if found: return found
-		node = node.parent
+		node = node.get_parent()
 	return null;
 
 static func get_children_of_type(node: Node, child_type, recursive := false):
@@ -43,6 +43,6 @@ static func get_children_of_type(node: Node, child_type, recursive := false):
 	return list
 
 static func get_sibling_of_type(node: Node, child_type):
-	if(!node || !node.parent): return null;
+	if(!node || !node.get_parent()): return null;
 	return get_child_of_type(node.get_parent(), child_type, false);
 	
