@@ -15,22 +15,28 @@ var _displayed_text_length: int:
 		_label.text = _text_to_set.substr(0, value)
 
 
-func display_text(text: String)->void:
+var _current_on_finish_callback : Callable;
+
+func display_text(text: String, on_finished: Callable=Callable())->void:
 	_stop_tween();
+	self._current_on_finish_callback = on_finished;
 	self._text_to_set = text
 	if seconds_per_char <= 0.0:
-		_displayed_text_length = _text_to_set.length();
+		display_rest();
 		return
 	_displayed_text_length = 0;
 	_tw = create_tween();
-	_tw.tween_property(self, "_displayed_text_length", text.length(), text.length()*seconds_per_char);
+	var tween_duration = text.length()*seconds_per_char;
+	_tw.tween_property(self, "_displayed_text_length", text.length(), tween_duration);
 	_tw.set_ease(ease_type)
+	_tw.tween_callback(_consume_on_finished_callback)#.set_delay(tween_duration)
 
 func display_rest()->void:
 	_stop_tween();
 	_displayed_text_length = _text_to_set.length();
+	_consume_on_finished_callback();
 	
-func is_finished_displaying()->bool: return !(_tw && _tw.is_running());
+func displaying_is_in_progress()->bool: return _tw && _tw.is_running();
 
 func clear()->void:
 	_stop_tween();
@@ -39,4 +45,9 @@ func clear()->void:
 
 var _tw : Tween;
 func _stop_tween()->void:
-	if !is_finished_displaying(): _tw.stop()
+	if displaying_is_in_progress(): _tw.stop()
+	
+func _consume_on_finished_callback()->void:
+	var to_call = _current_on_finish_callback;
+	_current_on_finish_callback = Callable();
+	if to_call: to_call.call(self);
