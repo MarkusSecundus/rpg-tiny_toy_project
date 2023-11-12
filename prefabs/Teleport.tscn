@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://h0pjed41lu5b"]
 
 [ext_resource type="Script" path="res://scripts/teleportation/Teleport.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://u4d52vkyyiqa" path="res://prefabs/pretty_label.tscn" id="2_4myom"]
+[ext_resource type="PackedScene" uid="uid://u4d52vkyyiqa" path="res://prefabs/PrettyLabel.tscn" id="2_4myom"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 16.0

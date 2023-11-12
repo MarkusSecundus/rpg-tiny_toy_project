@@ -3,16 +3,17 @@ extends StaticBody2D
 
 @export var message: String = ""
 
-
+var _label : PrettyLabel;
 func _ready():
-	$CanvasLayer/TextureRect/Label.text = message
-	$CanvasLayer/TextureRect.hide()
+	_label = NodeUtils.get_child_of_type(self, PrettyLabel) as PrettyLabel;
+	_label.set_text(message);
+	_label.hide()
 
 func _on_CloseArea_area_entered(area):
 	if area.is_in_group("Player"):
-		$CanvasLayer/TextureRect.show()
+		_label.show()
 
 
 func _on_CloseArea_area_exited(area):
 	if area.is_in_group("Player"):
-		$CanvasLayer/TextureRect.hide()
+		_label.hide()
