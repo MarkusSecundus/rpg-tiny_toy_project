@@ -7,6 +7,8 @@ bg_color = Color(0.878431, 0.717647, 0, 1)
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_ab4ul")
+health_full_color = Color(1, 0.196078, 0, 1)
+health_empty_color = Color(0.466667, 0, 0.0901961, 1)
 
 [node name="PlayerStats" type="Control" parent="."]
 layout_mode = 3

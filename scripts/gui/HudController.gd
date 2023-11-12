@@ -1,22 +1,29 @@
 extends CanvasLayer
 class_name HudController
 
-var coins_label_: Label:
+@export var health_full_color : Color;
+@export var health_empty_color : Color;
+@export var health_color_descent_speed : float = 2.0;
+
+var _coins_label: Label:
 	get: return $PlayerStats/CoinsLabel;
-var healthbar_: ProgressBar:
+var _healthbar: ProgressBar:
 	get: return $PlayerStats/HealthBar;
 
 
+var _healthbar_style_box := StyleBoxFlat.new();
 func _ready() -> void:
 	_health_setter = 1.0;
 	_coins_setter = PlayerState.coins;
+	_healthbar.add_theme_stylebox_override("fill",_healthbar_style_box);
 
 var _health_setter: float:
 	get: 
 		return _health_setter;
 	set(value): 
 		_health_setter = value;
-		healthbar_.set_as_ratio(value);
+		_healthbar.set_as_ratio(value);
+		_healthbar_style_box.bg_color = lerp(health_empty_color, health_full_color, pow(value, health_color_descent_speed));
 		
 
 var _coins_setter: float:
@@ -24,7 +31,7 @@ var _coins_setter: float:
 		return _coins_setter;
 	set(value): 
 		_coins_setter = value;
-		coins_label_.text = "Coins: {0}".format([value]);
+		_coins_label.text = "Coins: {0}".format([value]);
 		
 
 var _health_tween : Tween;
