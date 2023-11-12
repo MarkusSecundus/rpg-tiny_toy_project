@@ -23,6 +23,7 @@ var _move_timer: Timer:
 	get: return $MoveTimer;
 
 func _ready():
+	print("player ready");
 	# align position to the middle of a tile
 	position.x = int(position.x / TILE_SIZE) * TILE_SIZE
 	position.y = int(position.y / TILE_SIZE) * TILE_SIZE
@@ -30,6 +31,14 @@ func _ready():
 	# set timer interval according to the speed
 	_move_timer.wait_time = 1.0/speed
 	actual_position = position;
+
+func _enter_tree() -> void:
+	print("player enter tree");
+	PlayerState.init_player_on_scene_load(self);
+	
+func _exit_tree() -> void:
+	print("player exit tree");
+	PlayerState.on_player_object_destroyed(self);
 
 func _unhandled_input(event):
 	for action in inputs:
