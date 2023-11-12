@@ -13,6 +13,7 @@ func _ready() -> void:
 func do_start(on_finished: Callable):
 	if _on_finished_callback: printerr("This dialogue is already running!");
 	_on_finished_callback = on_finished;
+	dialogue_box.show();
 	dialogue_box.display_text(message, func(_d):on_print_finished())
 	
 func _unhandled_input(event: InputEvent) -> void:
@@ -22,13 +23,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		on_input(event);
 	
-func on_input(event: InputEvent)->void:
-	pass
+func on_input(event: InputEvent)->void:  InterfaceUtils.report_not_implemented_error(on_input);
 	
 	
 func on_print_finished()->void: InterfaceUtils.report_not_implemented_error(on_print_finished);
 
 func start_next_action(next: IDialogue)->void:
+	dialogue_box.hide();
 	if next: 
 		_on_finished_callback = Callable()
 		next.do_start(_on_finished_callback)

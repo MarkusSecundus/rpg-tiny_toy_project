@@ -12,7 +12,9 @@ script = ExtResource("2_4xuos")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("1")
 
-[node name="PrettyLabel" parent="." instance=ExtResource("2_uuiv7")]
+[node name="DialogueLabel" parent="." instance=ExtResource("2_uuiv7")]
+
+[node name="MessageLabel" parent="." instance=ExtResource("2_uuiv7")]
 
 [connection signal="area_entered" from="." to="." method="_on_Teleport_area_entered" flags=18]
 [connection signal="area_exited" from="." to="." method="_on_Teleport_area_exited" flags=18]
