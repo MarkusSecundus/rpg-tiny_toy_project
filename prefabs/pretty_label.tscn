@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://u4d52vkyyiqa"]
+
+[ext_resource type="Script" path="res://scripts/gui/PrettyLabel.gd" id="1_vkfmn"]
+[ext_resource type="Texture2D" uid="uid://5aychnrs15bo" path="res://sprites/ui/UIbg.png" id="2_k8cbr"]
+[ext_resource type="FontFile" uid="uid://mpe86homv2rs" path="res://fonts/kenvector_future.ttf" id="3_3o1vp"]
+
+[sub_resource type="FontFile" id="FontFile_gvxoc"]
+fallbacks = Array[Font]([ExtResource("3_3o1vp")])
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+
+[node name="PrettyLabel" type="CanvasLayer"]
+script = ExtResource("1_vkfmn")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+self_modulate = Color(0.760784, 0.662745, 0.623529, 1)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 120.0
+offset_right = 215.0
+offset_bottom = 266.0
+grow_horizontal = 2
+texture = ExtResource("2_k8cbr")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -5.0
+theme_override_fonts/font = SubResource("FontFile_gvxoc")
+text = "Press SPACE to enter the house."
+autowrap_mode = 2
