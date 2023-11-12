@@ -1,7 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://h0pjed41lu5b"]
 
-[ext_resource type="Script" path="res://scripts/Teleport.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/teleportation/Teleport.gd" id="1"]
 [ext_resource type="FontFile" uid="uid://mpe86homv2rs" path="res://fonts/kenvector_future.ttf" id="2"]
+
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 16.0

@@ -45,3 +45,4 @@ static func get_children_of_type(node: Node, child_type, recursive := false):
 static func get_sibling_of_type(node: Node, child_type):
 	if(!node || !node.parent): return null;
 	return get_child_of_type(node.get_parent(), child_type, false);
+	

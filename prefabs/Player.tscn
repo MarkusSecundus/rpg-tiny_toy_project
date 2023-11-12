@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://cnly8rx3dgsy4"]
+[gd_scene load_steps=6 format=3 uid="uid://cnly8rx3dgsy4"]
 
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="1"]
 [ext_resource type="Script" path="res://scripts/Player.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/behaviors/PlayerDamageable.gd" id="3_qbtas"]
+[ext_resource type="Script" path="res://scripts/teleportation/PlayerTeleportable.gd" id="4_jbewf"]
 
 [sub_resource type="CapsuleShape2D" id="1"]
 radius = 1.0
@@ -28,5 +29,8 @@ wait_time = 0.2
 
 [node name="Damageable" type="Node" parent="."]
 script = ExtResource("3_qbtas")
+
+[node name="Teleportable" type="Node" parent="."]
+script = ExtResource("4_jbewf")
 
 [connection signal="timeout" from="MoveTimer" to="." method="_on_MoveTimer_timeout"]
