@@ -1,18 +1,29 @@
-[gd_scene load_steps=2 format=3 uid="uid://dv56awnyt3ei5"]
+[gd_scene load_steps=3 format=3 uid="uid://dv56awnyt3ei5"]
+
+[ext_resource type="Script" path="res://scripts/gui/HudController.gd" id="1_ab4ul"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fihxs"]
 bg_color = Color(0.878431, 0.717647, 0, 1)
 
 [node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_ab4ul")
 
-[node name="Label" type="Label" parent="."]
+[node name="PlayerStats" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CoinsLabel" type="Label" parent="PlayerStats"]
+layout_mode = 0
 offset_left = 1080.0
 offset_top = 8.0
 offset_right = 1141.0
 offset_bottom = 34.0
 text = "Coins: 0"
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="HealthBar" type="ProgressBar" parent="PlayerStats"]
+layout_mode = 0
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 408.0
