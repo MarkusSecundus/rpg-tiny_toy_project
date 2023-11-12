@@ -23,7 +23,6 @@ var _move_timer: Timer:
 	get: return $MoveTimer;
 
 func _ready():
-	print("player ready");
 	# align position to the middle of a tile
 	position.x = int(position.x / TILE_SIZE) * TILE_SIZE
 	position.y = int(position.y / TILE_SIZE) * TILE_SIZE

@@ -21,6 +21,12 @@ func add_coins(value: int):
 	HUD.update_coins(self)
 
 
+func _enter_tree() -> void:
+	print("singleton enter tree")
+	
+func _exit_tree() -> void:
+	print("singleton exit tree")
+
 var _teleport_target_identifier : String;
 
 func on_player_object_destroyed(player: PlayerBehavior):
@@ -32,3 +38,4 @@ func init_player_on_scene_load(player: PlayerBehavior):
 	var target = TeleportTarget.get_teleport_target(_teleport_target_identifier);
 	if target: player.global_position = target.global_position;
 	pass
+
