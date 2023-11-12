@@ -6,8 +6,3 @@ class_name DialogueBranch
 
 func _ready() -> void:
 	super._ready();
-
-func do_start():
-	pass
-
-

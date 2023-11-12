@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://begep06p2tej6"]
+
+[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueStart.gd" id="2_4xuos"]
+[ext_resource type="PackedScene" uid="uid://u4d52vkyyiqa" path="res://prefabs/PrettyLabel.tscn" id="2_uuiv7"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 16.0
+
+[node name="Dialogue" type="Area2D"]
+script = ExtResource("2_4xuos")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="PrettyLabel" parent="." instance=ExtResource("2_uuiv7")]
+
+[connection signal="area_entered" from="." to="." method="_on_Teleport_area_entered" flags=18]
+[connection signal="area_exited" from="." to="." method="_on_Teleport_area_exited" flags=18]
