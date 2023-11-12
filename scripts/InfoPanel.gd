@@ -6,11 +6,11 @@ extends StaticBody2D
 var _label : PrettyLabel;
 func _ready():
 	_label = NodeUtils.get_child_of_type(self, PrettyLabel) as PrettyLabel;
-	_label.set_text(message);
 	_label.hide()
 
 func _on_CloseArea_area_entered(area):
 	if area.is_in_group("Player"):
+		_label.display_text(message);
 		_label.show()
 
 

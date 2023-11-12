@@ -14,7 +14,7 @@ var _label : PrettyLabel;
 
 func _ready():
 	_label = NodeUtils.get_child_of_type(self, PrettyLabel, true) as PrettyLabel;
-	_label.set_text(message)
+	_label.display_text(message)
 	_label.hide()
 
 func _unhandled_input(event):
