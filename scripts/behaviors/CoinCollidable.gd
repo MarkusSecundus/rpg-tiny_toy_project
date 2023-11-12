@@ -6,7 +6,7 @@ class_name CoinCollidable
 func do_collide(other: Node)-> void:
 	PlayerState.add_coins(value);
 	print("Player picked a coin with value {0}".format([value]));
-	self.queue_free();
+	self.get_parent().queue_free();
 
 
 func is_trigger()->bool: return true;
