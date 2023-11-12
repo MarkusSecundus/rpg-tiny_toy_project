@@ -1,7 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://1axmaxphcsqr"]
+[gd_scene load_steps=6 format=3 uid="uid://1axmaxphcsqr"]
 
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="1"]
 [ext_resource type="Script" path="res://scripts/behaviors/CoinCollidable.gd" id="2_72boc"]
+[ext_resource type="Script" path="res://scripts/camera/CoinAnimationEffect.gd" id="2_sror4"]
+
+[sub_resource type="Curve" id="Curve_7m3ra"]
+max_value = 1.8
+_data = [Vector2(0.0329308, 0.995018), 0.0, 0.0, 0, 0, Vector2(0.275521, 1.54377), 0.0, 0.0, 0, 0, Vector2(0.613611, 0.50605), 0.0, 0.0, 0, 0, Vector2(1, 0.998221), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 7.0
@@ -12,6 +18,9 @@ radius = 7.0
 texture = ExtResource("1")
 region_enabled = true
 region_rect = Rect2(697, 187, 16, 16)
+script = ExtResource("2_sror4")
+animation_curve = SubResource("Curve_7m3ra")
+animation_duration = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("1")
