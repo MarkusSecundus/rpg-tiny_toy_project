@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://82ho2wsy1j2w"]
+[gd_scene load_steps=9 format=3 uid="uid://82ho2wsy1j2w"]
 
 [ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="1_o7jmf"]
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="2_tl3y3"]
 [ext_resource type="Script" path="res://scripts/battle/EnemyDamageable.gd" id="2_xllpf"]
-[ext_resource type="Script" path="res://scripts/battle/MelleeWeapon.gd" id="4_vakkg"]
+[ext_resource type="Script" path="res://scripts/battle/MelleeWeaponWithAutoattack.gd" id="4_j7tir"]
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="5_sjl15"]
+[ext_resource type="Script" path="res://scripts/battle/TweenedWeaponAnimation.gd" id="6_lp6ge"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 7.0
@@ -28,15 +29,21 @@ region_rect = Rect2(374, 153, 16, 16)
 [node name="Damageable" type="Node" parent="."]
 script = ExtResource("2_xllpf")
 
-[node name="Weapon" type="Area2D" parent="." node_paths=PackedStringArray("exclude_from_attack")]
+[node name="Weapon" type="Area2D" parent="." node_paths=PackedStringArray("attack_animation", "exclude_from_attack")]
 position = Vector2(10, 0)
-script = ExtResource("4_vakkg")
+script = ExtResource("4_j7tir")
+attack_animation = NodePath("Sprite2D")
 exclude_from_attack = [NodePath("../Damageable")]
 
 [node name="Sprite2D" type="Sprite2D" parent="Weapon"]
 texture = ExtResource("5_sjl15")
 region_enabled = true
 region_rect = Rect2(764.65, 152.887, 8.45337, 14.7484)
+script = ExtResource("6_lp6ge")
+duration_seconds = 0.4
+rotation_deg = 40.0
+scale_change = Vector2(1.5, 1.5)
+position_offset = Vector2(5, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Weapon"]
 shape = SubResource("CircleShape2D_oapxy")

@@ -1,15 +1,19 @@
 extends Area2D
+class_name MelleeWeaponBase
 
 @export var damage: float = 10.0;
 @export var interval_between_attacks: float = 1.0;
+@export var attack_animation : IAnimation;
 @export var exclude_from_attack: Array[IDamageable];
 
 func try_attack(target: IDamageable)->void:
-	print("{0} attacking IDamageable {1}".format([self.name, target.name]));
+	#print("{0} attacking IDamageable {1}".format([self.name, target.name]));
 	self.play_attack_animation();
 	target.do_damage(damage);
 
-func play_attack_animation(): pass
+func play_attack_animation(): 
+	if attack_animation:
+		attack_animation.play_animation();
 
 func should_attack(target: IDamageable)->bool: 
 	return !exclude_from_attack || exclude_from_attack.find(target) < 0
@@ -20,9 +24,6 @@ var _currently_attacking_set = Dictionary();
 var _time_from_last_attack : float;
 func _process(delta: float) -> void:
 	_time_from_last_attack += delta;
-	if _currently_attacking_set.is_empty(): return
-	if _time_from_last_attack >= interval_between_attacks:
-		attack_all();
 
 func attack_all()->void:
 	_time_from_last_attack = 0.0;
