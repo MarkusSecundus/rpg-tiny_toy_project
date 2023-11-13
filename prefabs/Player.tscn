@@ -18,6 +18,7 @@ script = ExtResource("1_h3icm")
 script = ExtResource("2_75y05")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
 texture = ExtResource("1")
 region_enabled = true
 region_rect = Rect2(17, 154, 16, 16)

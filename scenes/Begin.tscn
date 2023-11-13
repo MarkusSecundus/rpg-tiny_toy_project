@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=22 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueRandomChoice.gd" id="14_m381e"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
 [ext_resource type="PackedScene" uid="uid://dvq2c55s607ee" path="res://prefabs/Cactus.tscn" id="18_dc642"]
+[ext_resource type="PackedScene" uid="uid://bx4simgypegg7" path="res://prefabs/SpawnPoint.tscn" id="19_ho61u"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3jxor"]
 radius = 30.5245
@@ -503,6 +504,9 @@ message = "[You don't want to interrupt whatever is going on here]"
 
 [node name="Cactus" parent="." instance=ExtResource("18_dc642")]
 position = Vector2(1193, 6)
+
+[node name="SpawnPoint" parent="." instance=ExtResource("19_ho61u")]
+position = Vector2(1176, 130)
 
 [editable path="Environment/PathBlock2/FocusPoint/Dialogue"]
 [editable path="ReligiousSign"]
