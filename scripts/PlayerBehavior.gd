@@ -47,10 +47,9 @@ func _unhandled_input(event):
 
 
 var actual_position : Vector2;
-var _current_move_animation_policy: Callable = _MOVE_ANIMATION_POLICY_TWEENED;
 func perform_tile_move_(direction: Vector2):
 	actual_position += direction * TILE_SIZE; 
-	_current_move_animation_policy.call(actual_position);
+	PlayerState.current_movement_animation_policy.call(self, actual_position);
 	moved.emit()
 
 func try_move_tile(direction: Vector2):
@@ -80,19 +79,19 @@ func _on_MoveTimer_timeout():
 	last_dir = Vector2.ZERO
 	_move_timer.stop()
 
-func _MOVE_ANIMATION_POLICY_SIMPLE(target_position: Vector2)->void:
-	self.position = target_position;
+static func _MOVE_ANIMATION_POLICY_SIMPLE(this: PlayerBehavior, target_position: Vector2)->void:
+	this.position = target_position;
 
 @export var movement_animation_speed_modifier : float = 1.0;
 
 var _current_movement_tween : Tween;
-func _MOVE_ANIMATION_POLICY_TWEENED(target_position: Vector2)->void:
-	if _current_movement_tween && _current_movement_tween.is_running(): 
-		_current_movement_tween.stop();
-	_current_movement_tween = create_tween();
-	_current_movement_tween.tween_property(self, "position", actual_position, 1.0*movement_animation_speed_modifier/speed)		
-	_current_movement_tween.set_ease(Tween.EASE_OUT_IN);
-	_current_movement_tween.set_trans(Tween.TRANS_ELASTIC);
+static func _MOVE_ANIMATION_POLICY_TWEENED(this: PlayerBehavior, target_position: Vector2)->void:
+	if this._current_movement_tween && this._current_movement_tween.is_running(): 
+		this._current_movement_tween.stop();
+	this._current_movement_tween = this.create_tween();
+	this._current_movement_tween.tween_property(this, "position", this.actual_position, 1.0*this.movement_animation_speed_modifier/this.speed)		
+	this._current_movement_tween.set_ease(Tween.EASE_OUT_IN);
+	this._current_movement_tween.set_trans(Tween.TRANS_ELASTIC);
 	
-func _MOVE_ANIMATION_POLICY_ANIMATED(target_position: Vector2)->void:
+static func _MOVE_ANIMATION_POLICY_ANIMATED(this: PlayerBehavior, target_position: Vector2)->void:
 	pass

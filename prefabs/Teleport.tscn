@@ -13,6 +13,7 @@ script = ExtResource("1")
 shape = SubResource("1")
 
 [node name="InitialMessageLabel" parent="." instance=ExtResource("2_4myom")]
+visible = false
 
 [connection signal="area_entered" from="." to="." method="_on_Teleport_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_Teleport_area_exited"]

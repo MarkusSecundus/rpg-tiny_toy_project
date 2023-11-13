@@ -37,5 +37,15 @@ func init_player_on_scene_load(player: PlayerBehavior):
 	player_object = player;
 	var target = TeleportTarget.get_teleport_target(_teleport_target_identifier);
 	if target: player.global_position = target.global_position;
-	pass
 
+
+
+
+func set_movement_animation_policy(index: int)->void:
+	current_movement_animation_policy = [
+		PlayerBehavior._MOVE_ANIMATION_POLICY_SIMPLE, 
+		PlayerBehavior._MOVE_ANIMATION_POLICY_TWEENED, 
+		PlayerBehavior._MOVE_ANIMATION_POLICY_ANIMATED
+	][index];
+
+var current_movement_animation_policy : Callable = PlayerBehavior._MOVE_ANIMATION_POLICY_SIMPLE;
