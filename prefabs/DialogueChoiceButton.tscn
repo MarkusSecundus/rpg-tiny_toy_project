@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://wxe7ausv4fne"]
+
+[ext_resource type="Texture2D" uid="uid://5aychnrs15bo" path="res://sprites/ui/UIbg.png" id="1_wk43b"]
+[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueBranchButton.gd" id="2_pyk0k"]
+[ext_resource type="FontFile" uid="uid://mpe86homv2rs" path="res://fonts/kenvector_future.ttf" id="3_cobni"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rws3k"]
+load_path = "res://.godot/imported/UIbg.png-03f8df334518959c22053e1e3196260c.ctex"
+
+[sub_resource type="FontFile" id="FontFile_6oj7i"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+fallbacks = Array[Font]([ExtResource("3_cobni")])
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/16/0/kerning_overrides/16/0 = Vector2(0, 0)
+
+[node name="DialogueChoiceButton" type="TextureButton"]
+self_modulate = Color(0.74902, 0.513726, 0, 1)
+offset_left = 414.0
+offset_top = 409.0
+offset_right = 759.0
+offset_bottom = 442.0
+texture_normal = ExtResource("1_wk43b")
+texture_pressed = SubResource("CompressedTexture2D_rws3k")
+texture_hover = ExtResource("1_wk43b")
+texture_disabled = ExtResource("1_wk43b")
+texture_focused = ExtResource("1_wk43b")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_pyk0k")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = -2.0
+theme_override_fonts/font = SubResource("FontFile_6oj7i")
+text = "PLACEHOLDER"
+autowrap_mode = 2
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
