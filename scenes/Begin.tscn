@@ -107,14 +107,15 @@ script = ExtResource("5_eq1ja")
 target = NodePath("../../../../../../../ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents")
 value_to_set = true
 
-[node name="YouNeedToExploreTheAreaMore" parent="Environment/PathBlock2/FocusPoint/Dialogue/Condition" instance=ExtResource("8_c0um4")]
+[node name="YouNeedToExploreTheAreaMore" parent="Environment/PathBlock2/FocusPoint/Dialogue/Condition" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("EnableDialogueAfterthought")
 speaker_name = "[you]"
 message = "Maybe if you explore the area more,
 you might find some alternate route."
 
-[node name="SetDialogueOptionVisible2" type="Node" parent="Environment/PathBlock2/FocusPoint/Dialogue/Condition/YouNeedToExploreTheAreaMore"]
-script = ExtResource("5_eq1ja")
-target = NodePath("")
+[node name="EnableDialogueAfterthought" type="Node" parent="Environment/PathBlock2/FocusPoint/Dialogue/Condition/YouNeedToExploreTheAreaMore" node_paths=PackedStringArray("target")]
+script = ExtResource("15_hs1lv")
+target = NodePath("../../../../../../../ImportantSign/ImportantDialogue/AreTheseHisTentsCondition")
 value_to_set = true
 
 [node name="TeleportFromHouse" parent="Environment" instance=ExtResource("2_8nlqo")]
@@ -377,7 +378,7 @@ I completely forgot about these."
 script = ExtResource("12_426do")
 obstacle_to_clear = NodePath("../../../../../Environment/PathBlock2")
 camera_focus_point = NodePath("../../../../../Environment/PathBlock2/FocusPoint")
-buildup_seconds = 1.5
+buildup_seconds = 2.0
 next = NodePath("../Response2")
 
 [node name="Response2" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
@@ -435,7 +436,9 @@ on_true = NodePath("DialogueMessage")
 
 [node name="DialogueMessage" parent="ImportantSign/ImportantDialogue/AreTheseHisTentsCondition" instance=ExtResource("8_c0um4")]
 speaker_name = "[you]"
-message = "[]"
+message = "You have already seen some tents similar to these elsewhere
+ - they were blocking the way.
+Maybe you should check them out again."
 
 [node name="ReligiousSign" parent="." instance=ExtResource("6_80bik")]
 position = Vector2(776, 569)
