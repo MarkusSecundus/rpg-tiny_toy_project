@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bx4simgypegg7"]
+
+[ext_resource type="PackedScene" uid="uid://c0c846n847nfu" path="res://prefabs/InfoPanelProp.tscn" id="1_x78s5"]
+[ext_resource type="PackedScene" uid="uid://begep06p2tej6" path="res://prefabs/Dialogue.tscn" id="2_o1wte"]
+[ext_resource type="PackedScene" uid="uid://bt84vjtaqjpt0" path="res://prefabs/DialogueMessage.tscn" id="3_lsi0f"]
+[ext_resource type="Script" path="res://scripts/battle/spawning/SetSpawnPointDialogueAction.gd" id="3_wrxmh"]
+
+[node name="InfoPanelProp" instance=ExtResource("1_x78s5")]
+
+[node name="Sprite2D" parent="." index="2"]
+self_modulate = Color(0.317647, 0.317647, 0.317647, 1)
+
+[node name="Dialogue" parent="." index="3" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("2_o1wte")]
+dialogue_root = NodePath("SpawnPointSetter")
+message = "[Set spawn point]"
+
+[node name="SpawnPointSetter" type="Node2D" parent="Dialogue" index="3" node_paths=PackedStringArray("spawn_point", "next")]
+position = Vector2(12, 0)
+script = ExtResource("3_wrxmh")
+spawn_point = NodePath(".")
+next = NodePath("../Confirmation")
+
+[node name="Confirmation" parent="Dialogue" index="4" instance=ExtResource("3_lsi0f")]

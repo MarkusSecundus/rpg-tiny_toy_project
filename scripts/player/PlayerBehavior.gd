@@ -43,6 +43,9 @@ func _unhandled_input(event):
 				last_dir = dir
 				_move_timer.start()
 
+func set_actual_global_position(global_position: Vector2)->void:
+	self.global_position = global_position
+	self.actual_position = position;
 
 var actual_position : Vector2;
 func perform_tile_move_(direction: Vector2):
