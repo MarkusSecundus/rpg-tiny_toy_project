@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="1_o7jmf"]
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="2_tl3y3"]
 [ext_resource type="Script" path="res://scripts/battle/EnemyDamageable.gd" id="2_xllpf"]
-[ext_resource type="Script" path="res://scripts/battle/BasicMelleeWeapon.gd" id="4_lxyxt"]
+[ext_resource type="Script" path="res://scripts/battle/MelleeWeapon.gd" id="4_vakkg"]
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="5_sjl15"]
 
 [sub_resource type="CircleShape2D" id="1"]
@@ -30,7 +30,7 @@ script = ExtResource("2_xllpf")
 
 [node name="Weapon" type="Area2D" parent="." node_paths=PackedStringArray("exclude_from_attack")]
 position = Vector2(10, 0)
-script = ExtResource("4_lxyxt")
+script = ExtResource("4_vakkg")
 exclude_from_attack = [NodePath("../Damageable")]
 
 [node name="Sprite2D" type="Sprite2D" parent="Weapon"]
@@ -42,4 +42,6 @@ region_rect = Rect2(764.65, 152.887, 8.45337, 14.7484)
 shape = SubResource("CircleShape2D_oapxy")
 
 [connection signal="area_entered" from="Weapon" to="Weapon" method="_on_area_entered"]
+[connection signal="area_exited" from="Weapon" to="Weapon" method="_on_area_exited"]
 [connection signal="body_entered" from="Weapon" to="Weapon" method="_on_body_entered"]
+[connection signal="body_exited" from="Weapon" to="Weapon" method="_on_body_exited"]

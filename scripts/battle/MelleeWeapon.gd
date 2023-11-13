@@ -1,0 +1,44 @@
+extends Area2D
+
+@export var damage: float = 10.0;
+@export var interval_between_attacks: float = 1.0;
+@export var exclude_from_attack: Array[IDamageable];
+
+func try_attack(target: IDamageable)->void:
+	print("{0} attacking IDamageable {1}".format([self.name, target.name]));
+	self.play_attack_animation();
+	target.do_damage(damage);
+
+func play_attack_animation(): pass
+
+func should_attack(target: IDamageable)->bool: 
+	return !exclude_from_attack || exclude_from_attack.find(target) < 0
+
+
+var _currently_attacking_set = Dictionary();
+
+var _time_from_last_attack : float;
+func _process(delta: float) -> void:
+	_time_from_last_attack += delta;
+	if _currently_attacking_set.is_empty(): return
+	if _time_from_last_attack >= interval_between_attacks:
+		_time_from_last_attack = 0.0;
+		for damageable in _currently_attacking_set:
+			try_attack(damageable);
+			
+
+func _on_entered(target: Node2D)->void:
+	var damageable = NodeUtils.get_child_of_type(target, IDamageable) as IDamageable;
+	if damageable && should_attack(damageable):
+		_currently_attacking_set[damageable] = "fdsfd"#DatastructUtils.HASHSET_PLACEHOLDER_VALUE;
+		
+func _on_exited(target: Node2D)->void:
+	var damageable = NodeUtils.get_child_of_type(target, IDamageable) as IDamageable;
+	if damageable:
+		_currently_attacking_set.erase(damageable);
+
+func _on_area_entered(area: Area2D) -> void:_on_entered(area);
+func _on_body_entered(body: Node2D) -> void:_on_entered(body);
+
+func _on_area_exited(area: Area2D) -> void:_on_exited(area);
+func _on_body_exited(body: Node2D) -> void:_on_exited(body);

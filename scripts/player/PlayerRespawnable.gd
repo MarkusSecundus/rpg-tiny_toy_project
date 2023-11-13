@@ -1,9 +1,8 @@
 extends IRespawnable
 
 @export var respawn_cost: int = 1;
-@export_multiline var respawn_message_format: String = "Respawned.\nCost was {0} coins";
-
-var _spawn_point: Vector2;
+@export_multiline var respawn_message_format: String = "Paid {0} coins as respawn fee";
+var _spawn_point :Vector2;
 var player : PlayerBehavior;
 
 func _ready() -> void: 
