@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://1axmaxphcsqr"]
+[gd_scene load_steps=7 format=3 uid="uid://1axmaxphcsqr"]
 
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="1"]
+[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="1_5pdcf"]
 [ext_resource type="Script" path="res://scripts/behaviors/CoinCollidable.gd" id="2_72boc"]
 [ext_resource type="Script" path="res://scripts/camera/CoinAnimationEffect.gd" id="2_sror4"]
 
@@ -13,6 +14,9 @@ point_count = 4
 radius = 7.0
 
 [node name="CoinsSmall" type="StaticBody2D"]
+
+[node name="GridAligner" type="Node" parent="."]
+script = ExtResource("1_5pdcf")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1")

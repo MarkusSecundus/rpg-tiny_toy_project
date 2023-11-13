@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://cnly8rx3dgsy4"]
+[gd_scene load_steps=7 format=3 uid="uid://cnly8rx3dgsy4"]
 
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="1"]
 [ext_resource type="Script" path="res://scripts/PlayerBehavior.gd" id="1_mprlq"]
+[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="2_75y05"]
 [ext_resource type="Script" path="res://scripts/behaviors/PlayerDamageable.gd" id="3_qbtas"]
 [ext_resource type="Script" path="res://scripts/teleportation/PlayerTeleportable.gd" id="4_jbewf"]
 
@@ -11,6 +12,9 @@ height = 2.0
 
 [node name="Player" type="Area2D" groups=["Player"]]
 script = ExtResource("1_mprlq")
+
+[node name="GridAligner" type="Node" parent="."]
+script = ExtResource("2_75y05")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1")

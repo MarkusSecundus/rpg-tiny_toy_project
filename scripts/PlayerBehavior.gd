@@ -23,10 +23,6 @@ var _move_timer: Timer:
 	get: return $MoveTimer;
 
 func _ready():
-	# align position to the middle of a tile
-	position.x = int(position.x / TILE_SIZE) * TILE_SIZE
-	position.y = int(position.y / TILE_SIZE) * TILE_SIZE
-	position += Vector2.ONE * TILE_SIZE/2
 	# set timer interval according to the speed
 	_move_timer.wait_time = 1.0/speed
 	actual_position = position;
