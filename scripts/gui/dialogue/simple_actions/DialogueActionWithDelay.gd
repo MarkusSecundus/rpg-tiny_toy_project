@@ -1,5 +1,5 @@
 extends DialogueAction
-class_name DialogueActionWithDelay
+class_name DialogueActionDelayed
 
 @export var delay_time: float = 1.0;
 @export var should_consume_input: bool = true;

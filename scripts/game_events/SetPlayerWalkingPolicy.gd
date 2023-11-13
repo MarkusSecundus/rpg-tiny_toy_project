@@ -1,4 +1,4 @@
-extends DialogueActionWithDelay
+extends DialogueActionDelayed
 
 @export var policy_index: int;
 @export var particles: GPUParticles2D;
@@ -8,8 +8,6 @@ func action_on_complete(call_before_wait: Callable =Callable(), call_after_wait:
 
 func _perform_action_on_complete():
 	PlayerState.set_movement_animation_policy(policy_index);
-	if particles:
-		particles.set_one_shot(true);
-		particles.restart();
+	EffectsUtils.do_particles_one_shot(particles);
 	
 	

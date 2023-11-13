@@ -183,9 +183,16 @@ particles = NodePath("../../OnWalkingAnimChangeParticles")
 next = NodePath("../Text4")
 
 [node name="Text4" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
-next = NodePath("../SwitchTo_ResidualChangeBack")
+next = NodePath("../TextOutro")
 speaker_name = "Pompous wooden sign"
 message = "Here you go"
+
+[node name="TextOutro" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../SwitchTo_ResidualChangeBack")
+speaker_name = "Pompous wooden sign"
+message = "You can now continue north-east
+My cousin lives there. Tell him 'Pompous wooden sign' 
+sent you and he'll take care of you"
 
 [node name="SwitchTo_ResidualChangeBack" type="Node" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("new_root")]
 script = ExtResource("11_4674h")
