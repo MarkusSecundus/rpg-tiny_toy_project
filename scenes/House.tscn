@@ -13,6 +13,7 @@
 [node name="BottomLayer" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1")
 format = 2
+layer_0/tile_data = PackedInt32Array(1703964, 524289, 3, 1703965, 524289, 3, 1703966, 524289, 3, 1703967, 524289, 3, 1638431, 524289, 2, 1638430, 524289, 3, 1638429, 524289, 2, 1638428, 524289, 3, 1769501, 327681, 11, 1703963, 524289, 3, 1638427, 524289, 2, 1572891, 524289, 2, 1572892, 524289, 2, 1572893, 524289, 3, 1572894, 524289, 2, 1572895, 524289, 2, 1507359, 524289, 3, 1507358, 524289, 2, 1507357, 524289, 2, 1507356, 524289, 2, 1507355, 524289, 3, 1441819, 524289, 2, 1441820, 524289, 3, 1441821, 524289, 2, 1441822, 524289, 3, 1441823, 524289, 3)
 
 [node name="MiddleLayer" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1")
@@ -21,8 +22,10 @@ format = 2
 [node name="Decorations" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1")
 format = 2
+layer_0/tile_data = PackedInt32Array(1703967, 2228225, 8, 1638431, 2228225, 8, 1572895, 2228225, 8, 1507359, 2228225, 8, 1441823, 2228225, 8, 1703963, 2293761, 8, 1638427, 2293761, 8, 1572891, 2293761, 8, 1507355, 2293761, 8, 1441819, 2293761, 8, 1703966, 2359297, 8)
 
 [node name="TeleportFromHouse" parent="Environment" instance=ExtResource("4")]
+visible = false
 position = Vector2(480, 432)
 next_scene = "res://scenes/World.tscn"
 teleport_target = "HouseDoor"
