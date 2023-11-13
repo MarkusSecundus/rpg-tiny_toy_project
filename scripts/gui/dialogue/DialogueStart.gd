@@ -20,7 +20,6 @@ func _ready():
 func _unhandled_input(event):
 	if !is_enabled: return
 	if event.is_action_pressed("Action") && is_being_triggered && !dialogue_is_running:
-		print("starting the dialogue")
 		dialogue_is_running = true
 		_message_label.hide();
 		dialogue_root.do_start(_on_dialogue_finished); 

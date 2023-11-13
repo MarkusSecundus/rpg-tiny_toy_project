@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=16 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionChangeRoot.gd" id="11_4674h"]
 [ext_resource type="Script" path="res://scripts/game_events/ClearAnObstacle.gd" id="12_426do"]
 [ext_resource type="Script" path="res://scripts/game_events/SetPlayerWalkingPolicy.gd" id="13_oc6w6"]
+[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueRandomChoice.gd" id="14_m381e"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l4ao2"]
 emission_shape = 1
@@ -72,7 +73,7 @@ script = ExtResource("3_45x0u")
 identifier = "MainEntry"
 
 [node name="Player" parent="." instance=ExtResource("4_gey42")]
-position = Vector2(1053, 630)
+position = Vector2(809, 567)
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("to_follow") instance=ExtResource("5_3rbs5")]
 position = Vector2(472, 424)
@@ -327,3 +328,54 @@ message = "Come back anytime if you change your mind."
 [node name="ActionChangeRoot" type="Node" parent="ImportantSign/ImportantDialogue"]
 script = ExtResource("11_4674h")
 new_message = "[This sign is always happy to make some gold of trusting travelers]"
+
+[node name="ReligiousSign" parent="." instance=ExtResource("6_80bik")]
+position = Vector2(776, 569)
+
+[node name="Sprite2D" parent="ReligiousSign" index="2"]
+visible = false
+
+[node name="ReligiousDialog" parent="ReligiousSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+dialogue_root = NodePath("PrayerOptions")
+message = "[This sign is saying something for himself in an unknown language]"
+
+[node name="PrayerOptions" type="Node" parent="ReligiousSign/ReligiousDialog"]
+script = ExtResource("14_m381e")
+
+[node name="DiesIrae" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../../YourThoughts")
+speaker_name = "Religious stone sign"
+message = "Dies iræ, dies illa, dies tribulationis et angustiæ, 
+dies calamitatis et miseriæ, dies tenebrarum et caliginis, 
+dies nebulæ et turbinis, dies tubæ et clangoris 
+super civitates munitas et super angulos excelsos."
+
+[node name="Lacrymosa" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../../YourThoughts")
+speaker_name = "Religious stone sign"
+message = "Lacrimosa dies illa. Qua resurget ex favilla
+Judicandus homo reus. Huic ergo parce, Deus:
+Pie Jesu Domine, Dona eis requiem. 
+Amen"
+
+[node name="VulgataJeremiah1_16" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../../YourThoughts")
+speaker_name = "Religious stone sign"
+message = "...et loquar judicia mea cum eis
+super omnem malitiam eorum qui dereliquerunt me,
+et libaverunt diis alienis,
+et adoraverunt opus manuum suarum..."
+
+[node name="Rybovka" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../../YourThoughts")
+speaker_name = "Religious stone sign"
+message = "Vzhuru bratri, jenom cerstve vstavejte!
+K Betlemu se se mnou honem vydejte!
+Pospicham ted zvestovat velikou radost,
+nelenujte jen vstavat, spatrite jasnost..."
+
+[node name="YourThoughts" parent="ReligiousSign/ReligiousDialog" instance=ExtResource("8_c0um4")]
+speaker_name = "[You]"
+message = "[You don't want to interrupt whatever is going on here]"
+
+[editable path="ReligiousSign"]
