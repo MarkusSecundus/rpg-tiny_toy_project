@@ -28,11 +28,9 @@ func _ready():
 	actual_position = position;
 
 func _enter_tree() -> void:
-	print("player enter tree");
 	PlayerState.init_player_on_scene_load(self);
 	
 func _exit_tree() -> void:
-	print("player exit tree");
 	PlayerState.on_player_object_destroyed(self);
 
 func _unhandled_input(event):

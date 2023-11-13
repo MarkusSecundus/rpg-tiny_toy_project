@@ -21,12 +21,6 @@ func add_coins(value: int):
 	HUD.update_coins(self)
 
 
-func _enter_tree() -> void:
-	print("singleton enter tree")
-	
-func _exit_tree() -> void:
-	print("singleton exit tree")
-
 var _teleport_target_identifier : String;
 
 func on_player_object_destroyed(player: PlayerBehavior):
@@ -48,4 +42,4 @@ func set_movement_animation_policy(index: int)->void:
 		PlayerBehavior._MOVE_ANIMATION_POLICY_ANIMATED
 	][index];
 
-var current_movement_animation_policy : Callable = PlayerBehavior._MOVE_ANIMATION_POLICY_SIMPLE;
+var current_movement_animation_policy : Callable = PlayerBehavior._MOVE_ANIMATION_POLICY_TWEENED;

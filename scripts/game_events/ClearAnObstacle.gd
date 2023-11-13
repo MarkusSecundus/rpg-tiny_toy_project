@@ -8,6 +8,7 @@ extends DialogueAction
 @export var num_blinks: int = 2;
 @export var buildup_seconds: float = 1.0;
 
+@export var should_keep_target_alive: bool = false
 
 var is_active:bool = false;
 func action_on_complete():
@@ -26,7 +27,8 @@ func action_on_complete():
 		await _wait_seconds(seconds_between_blink)
 	
 	cam.to_follow = original_follow;
-	obstacle_to_clear.queue_free();
+	if !should_keep_target_alive:
+		obstacle_to_clear.queue_free();
 	await _wait_seconds(buildup_seconds)
 	is_active = false
 	
