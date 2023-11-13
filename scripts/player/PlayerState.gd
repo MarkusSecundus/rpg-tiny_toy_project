@@ -3,8 +3,8 @@ extends Node
 
 const MAX_HEALTH = 100
 
-var health = 100
-var coins = 0
+var health : float = 100
+var coins :int = 0
 
 var player_object : PlayerBehavior;
 func get_player_object()->PlayerBehavior:return player_object;
@@ -18,7 +18,7 @@ func decrease_health(value: int):
 	HUD.update_health(self)
 	
 func add_coins(value: int):
-	coins += value
+	coins = max(coins + value, 0);
 	HUD.update_coins(self)
 
 

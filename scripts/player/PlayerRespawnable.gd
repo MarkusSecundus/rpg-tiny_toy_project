@@ -18,9 +18,10 @@ func do_respawn()->void:
 		print("respawning on {0}".format([_spawn_point]))
 		player.set_actual_global_position(_spawn_point);
 		PlayerState.decrease_health(-PlayerState.MAX_HEALTH);
+		var original_coins := PlayerState.coins;
 		PlayerState.add_coins(-respawn_cost);
 		var dialog := $DialogueMessage as DialogueMessage;
-		dialog.message = respawn_message_format.format([respawn_cost]);
+		dialog.message = respawn_message_format.format([original_coins - PlayerState.coins]);
 		dialog.do_start(Callable())
 	);
 	
