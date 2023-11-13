@@ -14,6 +14,7 @@ script = ExtResource("2_4xuos")
 shape = SubResource("1")
 
 [node name="DialogueLabel" parent="." instance=ExtResource("3_shohd")]
+visible = false
 seconds_per_char = 0.04
 
 [node name="MessageLabel" parent="." instance=ExtResource("2_uuiv7")]

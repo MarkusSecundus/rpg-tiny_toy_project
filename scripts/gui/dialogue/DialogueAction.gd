@@ -9,10 +9,11 @@ func _ready() -> void:
 	super._ready();
 	
 func do_start(on_finished: Callable)->void:
-	action_on_complete();
+	var awaitable = action_on_complete();
+	if awaitable: await awaitable
 	on_complete.emit();
 	if next: next.do_start(on_finished);
 	else: on_finished.call(self)
 
 
-func action_on_complete()->void: pass
+func action_on_complete(): pass

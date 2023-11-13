@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=12 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://c0c846n847nfu" path="res://prefabs/InfoPanelProp.tscn" id="6_80bik"]
 [ext_resource type="PackedScene" uid="uid://begep06p2tej6" path="res://prefabs/Dialogue.tscn" id="7_v43s5"]
 [ext_resource type="PackedScene" uid="uid://bt84vjtaqjpt0" path="res://prefabs/DialogueMessage.tscn" id="8_c0um4"]
+[ext_resource type="PackedScene" uid="uid://l1qjbqjc78b6" path="res://prefabs/DialogueBranch.tscn" id="9_grff7"]
+[ext_resource type="PackedScene" uid="uid://wxe7ausv4fne" path="res://prefabs/DialogueChoiceButton.tscn" id="10_jnj37"]
+[ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionChangeRoot.gd" id="11_4674h"]
 
 [node name="House" type="Node2D"]
 
@@ -59,17 +62,61 @@ to_follow = NodePath("../Player")
 [node name="WelcomeSign" parent="." instance=ExtResource("6_80bik")]
 position = Vector2(484, 393)
 
-[node name="Dialogue" parent="WelcomeSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
-dialogue_root = NodePath("HelloThere")
+[node name="IntroDialogue" parent="WelcomeSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+dialogue_root = NodePath("Intro1")
 message = "Greetings,
 I am just a humble wooden sign, but if you want to talk to me,
 press *SPACE*"
 
-[node name="HelloThere" parent="WelcomeSign/Dialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
-next = NodePath("../YouHaveBeenChosen")
+[node name="Intro1" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Intro2")
 speaker_name = "Humble wooden sign"
-message = "Hello there, young adventurer."
+message = "It seems you are another one of those soulless husks who come here, rife with ambition."
 
-[node name="YouHaveBeenChosen" parent="WelcomeSign/Dialogue" instance=ExtResource("8_c0um4")]
+[node name="Intro2" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Intro3")
 speaker_name = "Humble wooden sign"
-message = "You have chosen, or been chosen to relocate to our beautiful City 17"
+message = "Seeking to become an actual character in a videogame, are you?
+Maybe even one that would be controlled by the player?"
+
+[node name="Intro3" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../DialogueBranch")
+speaker_name = "Humble wooden sign"
+message = "...well, if that's the case, there's a long path ahead of you"
+
+[node name="DialogueBranch" parent="WelcomeSign/IntroDialogue" instance=ExtResource("9_grff7")]
+visible = false
+speaker_name = "Humble wooden sign"
+message = "Do you have what it takes?"
+
+[node name="Yes" parent="WelcomeSign/IntroDialogue/DialogueBranch" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+offset_top = 362.0
+offset_bottom = 403.0
+message = "YES"
+next = NodePath("../../IfYes")
+
+[node name="No" parent="WelcomeSign/IntroDialogue/DialogueBranch" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+message = "I don't think so.."
+next = NodePath("../../IfNo")
+
+[node name="IfNo" parent="WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
+speaker_name = "Humble wooden sign"
+message = "Ha!, I thought so
+
+If that's the case, you can stay here as long as you want.
+Make yourself comfortable."
+
+[node name="IfYes" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("ActionChangeRoot")
+message = "OK..........................................................
+I'm really looking forward to seeing you succeed   :D
+
+But anyway, you can go on ahead, I'll make a path for you"
+
+[node name="ActionChangeRoot" type="Node" parent="WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("new_root")]
+script = ExtResource("11_4674h")
+new_root = NodePath("../../ResidualDialogue")
+
+[node name="ResidualDialogue" parent="WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
+speaker_name = "Humble wooden sign"
+message = "Go on ahead, and good luck on your path"
