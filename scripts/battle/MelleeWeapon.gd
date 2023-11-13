@@ -22,10 +22,13 @@ func _process(delta: float) -> void:
 	_time_from_last_attack += delta;
 	if _currently_attacking_set.is_empty(): return
 	if _time_from_last_attack >= interval_between_attacks:
-		_time_from_last_attack = 0.0;
-		for damageable in _currently_attacking_set:
-			try_attack(damageable);
-			
+		attack_all();
+
+func attack_all()->void:
+	_time_from_last_attack = 0.0;
+	for damageable in _currently_attacking_set:
+		try_attack(damageable);
+	
 
 func _on_entered(target: Node2D)->void:
 	var damageable = NodeUtils.get_child_of_type(target, IDamageable) as IDamageable;

@@ -10,3 +10,6 @@ func _ready() -> void:
 	super._ready();
 	_health = max_health;
 	
+func on_death()->void:
+	print("{0} died!".format([name]))
+	self.queue_free();
