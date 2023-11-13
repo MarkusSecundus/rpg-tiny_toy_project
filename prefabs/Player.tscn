@@ -10,8 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://cc54ydo4qvnll" path="res://prefabs/DialogueBox.tscn" id="8_c0h85"]
 
 [sub_resource type="CapsuleShape2D" id="1"]
-radius = 1.0
-height = 2.0
+radius = 8.62
+height = 18.26
 
 [node name="Player" type="Area2D" groups=["Player"]]
 script = ExtResource("1_h3icm")
@@ -26,7 +26,7 @@ region_enabled = true
 region_rect = Rect2(17, 154, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-rotation = 1.5708
+rotation = -6.28319
 shape = SubResource("1")
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
