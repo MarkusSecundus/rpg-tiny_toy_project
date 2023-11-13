@@ -7,6 +7,7 @@ var health = 100
 var coins = 0
 
 var player_object : PlayerBehavior;
+func get_player_object()->PlayerBehavior:return player_object;
 
 func increase_health(value: int):
 	health = clamp(health + value, 0, MAX_HEALTH)
@@ -31,7 +32,6 @@ func init_player_on_scene_load(player: PlayerBehavior):
 	player_object = player;
 	var target = TeleportTarget.get_teleport_target(_teleport_target_identifier);
 	if target: player.global_position = target.global_position;
-
 
 
 func set_movement_animation_policy(index: int)->void:

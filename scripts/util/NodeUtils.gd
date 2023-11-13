@@ -46,3 +46,7 @@ static func get_sibling_of_type(node: Node, child_type):
 	if(!node || !node.get_parent()): return null;
 	return get_child_of_type(node.get_parent(), child_type, false);
 	
+static func get_siblings_of_type(node: Node, child_type):
+	if(!node || !node.get_parent()): return [];
+	return get_children_of_type(node.get_parent(), child_type, false);
+	
