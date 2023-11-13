@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://begep06p2tej6"]
+[gd_scene load_steps=5 format=3 uid="uid://begep06p2tej6"]
 
 [ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueStart.gd" id="2_4xuos"]
 [ext_resource type="PackedScene" uid="uid://u4d52vkyyiqa" path="res://prefabs/PrettyLabel.tscn" id="2_uuiv7"]
+[ext_resource type="PackedScene" uid="uid://cc54ydo4qvnll" path="res://prefabs/DialogueBox.tscn" id="3_shohd"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 16.0
@@ -12,22 +13,8 @@ script = ExtResource("2_4xuos")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("1")
 
-[node name="DialogueLabel" parent="." instance=ExtResource("2_uuiv7")]
-visible = false
+[node name="DialogueLabel" parent="." instance=ExtResource("3_shohd")]
 seconds_per_char = 0.04
-
-[node name="TextureRect" parent="DialogueLabel" index="0"]
-offset_left = -483.0
-offset_top = 436.0
-offset_right = 478.0
-offset_bottom = 637.0
-
-[node name="Label" parent="DialogueLabel/TextureRect" index="0"]
-offset_left = 21.0
-offset_top = 11.0
-offset_right = -22.0
-offset_bottom = -14.0
-text = "Lorem ipsum dolor sit amet..."
 
 [node name="MessageLabel" parent="." instance=ExtResource("2_uuiv7")]
 visible = false
@@ -36,5 +23,3 @@ visible = false
 [connection signal="area_entered" from="." to="." method="_on_Teleport_area_entered" flags=18]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="area_exited" from="." to="." method="_on_Teleport_area_exited" flags=18]
-
-[editable path="DialogueLabel"]

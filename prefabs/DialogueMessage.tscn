@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bt84vjtaqjpt0"]
+
+[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueMessage.gd" id="1_66djs"]
+
+[node name="DialogueMessage" type="Node"]
+script = ExtResource("1_66djs")

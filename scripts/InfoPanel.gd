@@ -1,6 +1,5 @@
 extends StaticBody2D
 
-
 @export var message: String = ""
 
 var _label : PrettyLabel;

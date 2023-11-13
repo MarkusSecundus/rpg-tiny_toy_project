@@ -2,7 +2,7 @@ extends Node2D
 class_name DialogueStart
 
 @export var dialogue_root: IDialogue;
-@export var message : String;
+@export_multiline var message : String;
 
 var is_active:bool = false;
 var dialogue_is_running: bool = false;

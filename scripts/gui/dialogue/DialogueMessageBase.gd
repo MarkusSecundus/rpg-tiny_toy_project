@@ -2,6 +2,7 @@ extends IDialogue
 class_name DialogueMessageBase
 
 var dialogue_box : PrettyLabel;
+@export var speaker_name : String = "";
 @export_multiline var message : String;
 
 var _is_running: bool = false;
@@ -16,7 +17,7 @@ func do_start(on_finished: Callable):
 	_is_running = true;
 	_on_finished_callback = on_finished;
 	dialogue_box.show();
-	dialogue_box.display_text(message, func(_d):on_print_finished())
+	dialogue_box.display_text(message, func(_d):on_print_finished(), speaker_name)
 	
 	
 func _input(event: InputEvent) -> void:

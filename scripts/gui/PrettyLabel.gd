@@ -6,6 +6,8 @@ class_name PrettyLabel
 
 var _label : Label:
 	get: return $TextureRect/Label
+var _title_label : Label:
+	get: return $TextureRect/TitleLabel
 
 var _text_to_set : String;
 var _displayed_text_length: int:
@@ -17,10 +19,15 @@ var _displayed_text_length: int:
 
 var _current_on_finish_callback : Callable;
 
-func display_text(text: String, on_finished: Callable=Callable())->void:
+func display_text(text: String, on_finished: Callable=Callable(), title:String="")->void:
 	_stop_tween();
 	self._current_on_finish_callback = on_finished;
 	self._text_to_set = text
+	
+	if title.length()>0:_title_label.show()
+	else: _title_label.hide();
+	_title_label.text = title;
+	
 	if seconds_per_char <= 0.0:
 		display_rest();
 		return
