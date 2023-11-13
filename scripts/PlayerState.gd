@@ -34,7 +34,6 @@ func init_player_on_scene_load(player: PlayerBehavior):
 
 
 
-
 func set_movement_animation_policy(index: int)->void:
 	current_movement_animation_policy = [
 		PlayerBehavior._MOVE_ANIMATION_POLICY_SIMPLE, 
