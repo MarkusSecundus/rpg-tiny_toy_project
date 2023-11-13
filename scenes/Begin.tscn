@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=13 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://l1qjbqjc78b6" path="res://prefabs/DialogueBranch.tscn" id="9_grff7"]
 [ext_resource type="PackedScene" uid="uid://wxe7ausv4fne" path="res://prefabs/DialogueChoiceButton.tscn" id="10_jnj37"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionChangeRoot.gd" id="11_4674h"]
+[ext_resource type="Script" path="res://scripts/game_events/ClearAnObstacle.gd" id="12_426do"]
 
 [node name="House" type="Node2D"]
 
@@ -31,10 +32,13 @@ tile_set = ExtResource("1_4x1x4")
 format = 2
 layer_0/tile_data = PackedInt32Array(1769501, 196609, 22, 1703965, 196609, 22, 1703964, 196609, 22, 1769500, 196609, 22, 1769502, 196609, 22, 1703966, 196609, 22, 1835036, 196609, 23, 1835037, 196609, 23, 1835038, 196609, 23, 1835039, 262145, 23, 1835035, 131073, 23, 1769499, 131073, 22, 1703963, 131073, 22, 1638427, 131073, 21, 1638428, 196609, 21, 1638429, 196609, 21, 1638430, 196609, 21, 1638431, 262145, 21, 1703967, 262145, 22, 1769503, 262145, 22)
 
-[node name="PathBlocker" type="TileMap" parent="Environment"]
+[node name="PathBlock1" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1_4x1x4")
 format = 2
 layer_0/tile_data = PackedInt32Array(1638433, 131073, 4, 1703969, 131073, 4, 1769505, 131073, 4, 1835041, 131073, 4, 1638434, 196609, 4, 1703970, 196609, 4, 1769506, 196609, 4, 1835042, 196609, 4, 1638435, 196609, 4, 1703971, 196609, 4, 1769507, 196609, 4, 1835043, 196609, 4, 1638436, 196609, 4, 1703972, 196609, 4, 1769508, 196609, 4, 1835044, 196609, 4, 1638437, 196609, 4, 1703973, 196609, 4, 1769509, 196609, 4, 1835045, 196609, 4, 1638438, 196609, 4, 1703974, 196609, 4, 1769510, 196609, 4, 1835046, 196609, 4, 1638439, 196609, 4, 1703975, 196609, 4, 1769511, 196609, 4, 1835047, 196609, 4, 1638440, 196609, 4, 1703976, 196609, 4, 1769512, 196609, 4, 1835048, 196609, 4, 1638441, 196609, 4, 1703977, 196609, 4, 1769513, 196609, 4, 1835049, 196609, 4, 1638442, 196609, 4, 1703978, 196609, 4, 1769514, 196609, 4, 1835050, 196609, 4, 1638443, 196609, 4, 1703979, 196609, 4, 1769515, 196609, 4, 1835051, 196609, 4, 1638444, 196609, 4, 1703980, 196609, 4, 1769516, 196609, 4, 1835052, 196609, 4, 1310758, 196609, 4, 1376294, 196609, 4, 1441830, 196609, 4, 1507366, 196609, 4, 1572902, 196609, 4, 1310759, 196609, 4, 1376295, 196609, 4, 1441831, 196609, 4, 1507367, 196609, 4, 1572903, 196609, 4, 1310760, 196609, 4, 1376296, 196609, 4, 1441832, 196609, 4, 1507368, 196609, 4, 1572904, 196609, 4, 1310761, 196609, 4, 1376297, 196609, 4, 1441833, 196609, 4, 1507369, 196609, 4, 1572905, 196609, 4, 1310762, 196609, 4, 1376298, 196609, 4, 1441834, 196609, 4, 1507370, 196609, 4, 1572906, 196609, 4, 1310763, 196609, 4, 1376299, 196609, 4, 1441835, 196609, 4, 1507371, 196609, 4, 1572907, 196609, 4, 1310764, 196609, 4, 1376300, 196609, 4, 1441836, 196609, 4, 1507372, 196609, 4, 1572908, 196609, 4, 1507364, 196609, 4, 1572900, 196609, 4, 1507365, 196609, 4, 1572901, 196609, 4)
+
+[node name="FocusPoint" type="Node2D" parent="Environment/PathBlock1"]
+position = Vector2(593, 415)
 
 [node name="Decorations" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1_4x1x4")
@@ -113,9 +117,15 @@ I'm really looking forward to seeing you succeed   :D
 
 But anyway, you can go on ahead, I'll make a path for you"
 
-[node name="ActionChangeRoot" type="Node" parent="WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("new_root")]
+[node name="ActionChangeRoot" type="Node" parent="WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("new_root", "next")]
 script = ExtResource("11_4674h")
 new_root = NodePath("../../ResidualDialogue")
+next = NodePath("../ClearObstacle")
+
+[node name="ClearObstacle" type="Node" parent="WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("obstacle_to_clear", "camera_focus_point")]
+script = ExtResource("12_426do")
+obstacle_to_clear = NodePath("../../../../Environment/PathBlock1")
+camera_focus_point = NodePath("../../../../Environment/PathBlock1/FocusPoint")
 
 [node name="ResidualDialogue" parent="WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
 speaker_name = "Humble wooden sign"
