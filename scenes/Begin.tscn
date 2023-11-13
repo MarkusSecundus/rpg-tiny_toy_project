@@ -363,7 +363,9 @@ message = "[You have no idea what  'gold' means and 'getting some rest' is curre
 
 [node name="AboutTheTents" parent="ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 visible = false
+offset_left = 372.0
 offset_top = 305.0
+offset_right = 801.0
 offset_bottom = 346.0
 message = "Your tents are blocking the way"
 next = NodePath("Response")
