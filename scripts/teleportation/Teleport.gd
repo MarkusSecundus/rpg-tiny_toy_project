@@ -20,7 +20,10 @@ func _ready():
 func _unhandled_input(event):
 	if event.is_action_pressed("Action") and is_active:
 		activator_teleportable.prepare_for_teleport(self);
-		get_tree().change_scene_to_file(next_scene)
+		HUD.do_transition_animation(func ():
+			get_tree().change_scene_to_file(next_scene)
+		);
+		
 
 
 func _on_Teleport_area_entered(area):

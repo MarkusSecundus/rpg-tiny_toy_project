@@ -1,11 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://dv56awnyt3ei5"]
+[gd_scene load_steps=4 format=3 uid="uid://dv56awnyt3ei5"]
 
 [ext_resource type="Script" path="res://scripts/gui/HudController.gd" id="1_ab4ul"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fihxs"]
 bg_color = Color(0.878431, 0.717647, 0, 1)
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_p3rgo"]
+
 [node name="HUD" type="CanvasLayer"]
+layer = 2
 script = ExtResource("1_ab4ul")
 health_full_color = Color(1, 0.196078, 0, 1)
 health_empty_color = Color(0.466667, 0, 0.0901961, 1)
@@ -33,3 +36,20 @@ offset_bottom = 35.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_fihxs")
 value = 100.0
 show_percentage = false
+
+[node name="TransitionTexture" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 0)
+top_level = true
+visibility_layer = 3
+z_index = 5
+z_as_relative = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -583.0
+offset_top = -7.0
+offset_right = 591.0
+offset_bottom = 654.0
+grow_horizontal = 2
+texture = SubResource("CanvasTexture_p3rgo")
+expand_mode = 1

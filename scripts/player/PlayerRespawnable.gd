@@ -1,6 +1,7 @@
 extends IRespawnable
 
 @export var respawn_cost: int = 1;
+@export_multiline var respawn_message_format: String = "Respawned.\nCost was {0} coins";
 
 var _spawn_point: Vector2;
 var player : PlayerBehavior;
@@ -13,7 +14,14 @@ func set_spawn_point(position: Node2D)->void:
 	_spawn_point = position.global_position;
 
 func do_respawn()->void:
-	print("respawning on {0}".format([_spawn_point]))
-	player.set_actual_global_position(_spawn_point);
-	PlayerState.decrease_health(-PlayerState.MAX_HEALTH)
+	HUD.do_transition_animation(func():
+		print("respawning on {0}".format([_spawn_point]))
+		player.set_actual_global_position(_spawn_point);
+		PlayerState.decrease_health(-PlayerState.MAX_HEALTH);
+		PlayerState.add_coins(-respawn_cost);
+		var dialog := $DialogueMessage as DialogueMessage;
+		dialog.message = respawn_message_format.format([respawn_cost]);
+		dialog.do_start(Callable())
+	);
+	
 	

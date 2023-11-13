@@ -20,7 +20,7 @@ seconds_per_char = 0.04
 [node name="MessageLabel" parent="." instance=ExtResource("2_uuiv7")]
 visible = false
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_entered" from="." to="." method="_on_Teleport_area_entered" flags=18]
-[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_Teleport_area_exited" flags=18]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

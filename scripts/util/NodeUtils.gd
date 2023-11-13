@@ -37,7 +37,7 @@ static func get_ancestor_of_type(node: Node, parent_type, flags := LOOKUP_FLAGS.
 		
 static func get_ancestor_component_of_type(node: Node, component_type, flags := LOOKUP_FLAGS.NONE):
 	if !node: return null;
-	while node.parent:
+	while node.get_parent():
 		var found = get_sibling_of_type(node, component_type)
 		if found: return found
 		node = node.get_parent()
