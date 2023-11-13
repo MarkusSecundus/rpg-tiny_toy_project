@@ -72,7 +72,7 @@ position = Vector2(593, 415)
 [node name="PathBlock2" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1_4x1x4")
 format = 2
-layer_0/tile_data = PackedInt32Array(852035, 3014657, 10, 917571, 3014657, 11, 852036, 3080193, 10, 917572, 3080193, 11, 786497, 3014657, 10, 852033, 3014657, 11, 786498, 3080193, 10, 852034, 3080193, 11, 720959, 3014657, 10, 786495, 3014657, 11, 720960, 3080193, 10, 786496, 3080193, 11, 655421, 3014657, 10, 720957, 3014657, 11, 655422, 3080193, 10, 720958, 3080193, 11, 524348, 3014657, 10, 589884, 3014657, 11, 524349, 3080193, 10, 589885, 3080193, 11)
+layer_0/tile_data = PackedInt32Array(852035, 3014657, 10, 917571, 3014657, 11, 852036, 3080193, 10, 917572, 3080193, 11, 786497, 3014657, 10, 852033, 3014657, 11, 786498, 3080193, 10, 852034, 3080193, 11, 720959, 3014657, 10, 786495, 3014657, 11, 720960, 3080193, 10, 786496, 3080193, 11, 655421, 3014657, 10, 720957, 3014657, 11, 655422, 3080193, 10, 720958, 3080193, 11, 524348, 3014657, 10, 589884, 3014657, 11, 524349, 3080193, 10, 589885, 3080193, 11, 786493, 3538945, 11, 589886, 3538945, 11, 786499, 3538945, 11, 852032, 3670017, 11, 917570, 3538945, 11, 983105, 3538945, 11, 655418, 3538945, 11, 655420, 3604481, 11, 524347, 3604481, 11, 917568, 3604481, 11, 655424, 3604481, 11, 786494, 3670017, 11, 786491, 3670017, 11, 524351, 3670017, 11, 852031, 3670017, 12, 983107, 3670017, 12, 720961, 3604481, 13, 983102, 3670017, 11, 1048640, 3604481, 11, 852026, 3604481, 11, 720963, 3670017, 12, 589890, 3538945, 13, 655416, 3538945, 14, 720966, 3538945, 14)
 
 [node name="FocusPoint" type="Node2D" parent="Environment/PathBlock2"]
 position = Vector2(1007, 200)
@@ -129,7 +129,7 @@ script = ExtResource("3_45x0u")
 identifier = "MainEntry"
 
 [node name="Player" parent="." instance=ExtResource("4_gey42")]
-position = Vector2(1193, 411)
+position = Vector2(1132, 130)
 speed = 8.0
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("to_follow") instance=ExtResource("5_3rbs5")]
@@ -358,6 +358,7 @@ value_to_set = true
 next = NodePath("../ShouldYouBuy")
 
 [node name="ShouldYouBuy" parent="ImportantSign/ImportantDialogue" instance=ExtResource("9_grff7")]
+visible = false
 speaker_name = "[you]"
 message = "[You have no idea what  'gold' means and 'getting some rest' is currently not your priority anyway]"
 
