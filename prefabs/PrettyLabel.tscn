@@ -18,6 +18,7 @@ script = ExtResource("1_vkfmn")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 self_modulate = Color(0.760784, 0.662745, 0.623529, 1)
+z_index = -1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

@@ -1,8 +1,8 @@
 extends IDialogue
 class_name DialogueMessageBase
 
-@export var dialogue_box : PrettyLabel;
-@export var message : String;
+var dialogue_box : PrettyLabel;
+@export_multiline var message : String;
 
 var _is_running: bool = false;
 var _on_finished_callback : Callable;

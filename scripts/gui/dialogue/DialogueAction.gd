@@ -9,6 +9,10 @@ func _ready() -> void:
 	super._ready();
 	
 func do_start(on_finished: Callable)->void:
+	action_on_complete();
 	on_complete.emit();
 	if next: next.do_start(on_finished);
 	else: on_finished.call(self)
+
+
+func action_on_complete()->void: pass
