@@ -12,4 +12,4 @@ func _ready() -> void:
 	
 func on_death()->void:
 	print("{0} died!".format([name]))
-	self.queue_free();
+	self.get_parent().queue_free();

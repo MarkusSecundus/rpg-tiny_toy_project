@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cnly8rx3dgsy4"]
+[gd_scene load_steps=13 format=3 uid="uid://cnly8rx3dgsy4"]
 
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="1"]
 [ext_resource type="Script" path="res://scripts/player/PlayerBehavior.gd" id="1_h3icm"]
@@ -8,10 +8,15 @@
 [ext_resource type="Script" path="res://scripts/player/PlayerRespawnable.gd" id="6_jpjee"]
 [ext_resource type="PackedScene" uid="uid://bt84vjtaqjpt0" path="res://prefabs/DialogueMessage.tscn" id="7_pkhpu"]
 [ext_resource type="PackedScene" uid="uid://cc54ydo4qvnll" path="res://prefabs/DialogueBox.tscn" id="8_c0h85"]
+[ext_resource type="Script" path="res://scripts/player/PlayerMelleeWeapon.gd" id="9_b7pc7"]
+[ext_resource type="Script" path="res://scripts/battle/TweenedWeaponAnimation.gd" id="10_wkw31"]
 
 [sub_resource type="CapsuleShape2D" id="1"]
 radius = 8.62
 height = 18.26
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_piq5c"]
+radius = 4.0
 
 [node name="Player" type="Area2D" groups=["Player"]]
 script = ExtResource("1_h3icm")
@@ -49,4 +54,30 @@ script = ExtResource("6_jpjee")
 [node name="DialogueBox" parent="Respawnable" instance=ExtResource("8_c0h85")]
 visible = false
 
+[node name="Weapon" type="Area2D" parent="." node_paths=PackedStringArray("attack_animation", "exclude_from_attack")]
+z_index = 2
+position = Vector2(10, 0)
+script = ExtResource("9_b7pc7")
+interval_between_attacks = 0.3
+attack_animation = NodePath("Sprite2D")
+exclude_from_attack = [NodePath("../Damageable")]
+
+[node name="Sprite2D" type="Sprite2D" parent="Weapon"]
+z_index = 2
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(764.65, 152.887, 8.45337, 14.7484)
+script = ExtResource("10_wkw31")
+duration_seconds = 0.4
+rotation_deg = 40.0
+scale_change = Vector2(1.5, 1.5)
+position_offset = Vector2(5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Weapon"]
+shape = SubResource("CircleShape2D_piq5c")
+
 [connection signal="timeout" from="MoveTimer" to="." method="_on_MoveTimer_timeout"]
+[connection signal="area_entered" from="Weapon" to="Weapon" method="_on_area_entered"]
+[connection signal="area_exited" from="Weapon" to="Weapon" method="_on_area_exited"]
+[connection signal="body_entered" from="Weapon" to="Weapon" method="_on_body_entered"]
+[connection signal="body_exited" from="Weapon" to="Weapon" method="_on_body_exited"]

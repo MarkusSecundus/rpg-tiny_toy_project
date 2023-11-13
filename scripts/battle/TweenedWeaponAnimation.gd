@@ -15,10 +15,12 @@ func play_animation():
 	
 	var new_scale := Vector2(original_scale.x*scale_change.x, original_scale.y*scale_change.y);
 	var segment_duration = duration_seconds/2;
+	
 	_tw = create_tween();
 	_tw.tween_property(self, "rotation_degrees", original_rotation + rotation_deg, segment_duration);
 	_tw.parallel().tween_property(self, "scale", new_scale, segment_duration);
 	_tw.parallel().tween_property(self, "position", position + position_offset, segment_duration);
+	
 	_tw.tween_property(self, "rotation_degrees", original_rotation, segment_duration);
 	_tw.parallel().tween_property(self, "scale", original_scale, segment_duration);
 	_tw.parallel().tween_property(self, "position", position , segment_duration);
