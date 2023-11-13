@@ -13,7 +13,7 @@ var activator_teleportable : ITeleportable;
 var _label : PrettyLabel;
 
 func _ready():
-	_label = NodeUtils.get_child_of_type(self, PrettyLabel, true) as PrettyLabel;
+	_label = NodeUtils.get_child_of_type(self, PrettyLabel, NodeUtils.LOOKUP_FLAGS.RECURSIVE) as PrettyLabel;
 	_label.display_text(message)
 	_label.hide()
 

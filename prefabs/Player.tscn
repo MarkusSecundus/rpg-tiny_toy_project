@@ -1,17 +1,18 @@
-[gd_scene load_steps=7 format=3 uid="uid://cnly8rx3dgsy4"]
+[gd_scene load_steps=8 format=3 uid="uid://cnly8rx3dgsy4"]
 
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="1"]
-[ext_resource type="Script" path="res://scripts/PlayerBehavior.gd" id="1_mprlq"]
+[ext_resource type="Script" path="res://scripts/player/PlayerBehavior.gd" id="1_h3icm"]
 [ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="2_75y05"]
-[ext_resource type="Script" path="res://scripts/behaviors/PlayerDamageable.gd" id="3_qbtas"]
 [ext_resource type="Script" path="res://scripts/teleportation/PlayerTeleportable.gd" id="4_jbewf"]
+[ext_resource type="Script" path="res://scripts/player/PlayerDamageable.gd" id="4_v15nq"]
+[ext_resource type="Script" path="res://scripts/player/PlayerRespawnable.gd" id="6_jpjee"]
 
 [sub_resource type="CapsuleShape2D" id="1"]
 radius = 1.0
 height = 2.0
 
 [node name="Player" type="Area2D" groups=["Player"]]
-script = ExtResource("1_mprlq")
+script = ExtResource("1_h3icm")
 
 [node name="GridAligner" type="Node" parent="."]
 script = ExtResource("2_75y05")
@@ -32,9 +33,12 @@ target_position = Vector2(0, 16)
 wait_time = 0.2
 
 [node name="Damageable" type="Node" parent="."]
-script = ExtResource("3_qbtas")
+script = ExtResource("4_v15nq")
 
 [node name="Teleportable" type="Node" parent="."]
 script = ExtResource("4_jbewf")
+
+[node name="Respawnable" type="Node" parent="."]
+script = ExtResource("6_jpjee")
 
 [connection signal="timeout" from="MoveTimer" to="." method="_on_MoveTimer_timeout"]
