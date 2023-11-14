@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=23 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
 [ext_resource type="Script" path="res://scripts/game_events/SetWeaponAvailable.gd" id="19_7pn3u"]
 [ext_resource type="PackedScene" uid="uid://bx4simgypegg7" path="res://prefabs/SpawnPoint.tscn" id="19_ho61u"]
+[ext_resource type="PackedScene" uid="uid://82ho2wsy1j2w" path="res://prefabs/CactusEnemy.tscn" id="20_wbhvi"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3jxor"]
 radius = 30.5245
@@ -60,7 +61,7 @@ layer_0/tile_data = PackedInt32Array(1966106, 196609, 3, 2031642, 196609, 4, 209
 [node name="IslandGround" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1_4x1x4")
 format = 2
-layer_0/tile_data = PackedInt32Array(1769501, 196609, 22, 1703965, 196609, 22, 1703964, 196609, 22, 1769500, 196609, 22, 1769502, 196609, 22, 1703966, 196609, 22, 1835036, 196609, 23, 1835037, 196609, 23, 1835038, 196609, 23, 1835039, 262145, 23, 1835035, 131073, 23, 1769499, 131073, 22, 1703963, 131073, 22, 1638427, 131073, 21, 1638428, 196609, 21, 1638429, 196609, 21, 1638430, 196609, 21, 1638431, 262145, 21, 1703967, 262145, 22, 1769503, 262145, 22)
+layer_0/tile_data = PackedInt32Array(1769501, 196609, 22, 1703965, 196609, 22, 1703964, 196609, 22, 1769500, 196609, 22, 1769502, 196609, 22, 1703966, 196609, 22, 1835036, 196609, 23, 1835037, 196609, 23, 1835038, 196609, 23, 1835039, 262145, 23, 1835035, 131073, 23, 1769499, 131073, 22, 1703963, 131073, 22, 1638427, 131073, 21, 1638428, 196609, 21, 1638429, 196609, 21, 1638430, 196609, 21, 1638431, 262145, 21, 1703967, 262145, 22, 1769503, 262145, 22, 196682, 3342337, 23, 262218, 3342337, 23, 327754, 3080193, 23, 327755, 3407873, 23, 327756, 2949121, 23, 327757, 3407873, 23, 327758, 3080193, 23, 131146, 3342337, 23, 327759, 3407873, 23, 65610, 3342337, 23, 327760, 3080193, 23, 327761, 3211265, 23, 262225, 3276801, 23, 196689, 3276801, 23, 131153, 3276801, 23, 65617, 3276801, 23, 81, 3276801, 23, -65455, 3276801, 23, 74, 3342337, 23, -65462, 3342337, 23, -130998, 3145729, 23, -130997, 3080193, 23, -130996, 3407873, 23, -130995, 3080193, 23, -130994, 3407873, 23, -130993, 3407873, 23, -130992, 3080193, 23, -130991, 3211265, 23)
 
 [node name="TestLayer" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1_4x1x4")
@@ -127,6 +128,14 @@ you might find some alternate route."
 script = ExtResource("15_hs1lv")
 target = NodePath("../../../../../../../Inhabitants/ImportantSign/ImportantDialogue/AreTheseHisTentsCondition")
 value_to_set = true
+
+[node name="PathBlock3" type="TileMap" parent="Environment"]
+tile_set = ExtResource("1_4x1x4")
+format = 2
+layer_0/tile_data = PackedInt32Array(327756, 3014657, 23)
+
+[node name="FocusPoint" type="Node2D" parent="Environment/PathBlock3"]
+position = Vector2(1224, 89)
 
 [node name="TeleportFromHouse" parent="Environment" instance=ExtResource("2_8nlqo")]
 position = Vector2(515, 313)
@@ -632,12 +641,27 @@ next = NodePath("../Text8")
 speaker_name = "Pompous sign's cousin"
 message = "Go there and try to kill them so that i can see what you're made of."
 
-[node name="Text8" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" instance=ExtResource("8_c0um4")]
+[node name="Text8" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../ClearObstacleAction")
 speaker_name = "Pompous sign's cousin"
 message = "Don't worry, they'll respawn... 
 ...eventually...
      
 Let me just open the gate for you..."
+
+[node name="ClearObstacleAction" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("obstacle_to_clear", "camera_focus_point", "next")]
+script = ExtResource("12_426do")
+obstacle_to_clear = NodePath("../../../../../Environment/PathBlock3")
+camera_focus_point = NodePath("../../../../../Environment/PathBlock3/FocusPoint")
+next = NodePath("../SetResidual")
+
+[node name="SetResidual" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("new_root")]
+script = ExtResource("11_4674h")
+new_root = NodePath("Residual")
+
+[node name="Residual" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies/SetResidual" instance=ExtResource("8_c0um4")]
+speaker_name = "Pompous sign's cousin"
+message = "Go! Kill those good-for-nothings!"
 
 [node name="OhYouDied" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" instance=ExtResource("8_c0um4")]
 next = NodePath("")
@@ -657,6 +681,20 @@ message = "Nice..."
 next = NodePath("")
 speaker_name = "Pompous sign's cousin"
 message = "Nice..."
+
+[node name="TrialEnemies" type="Node2D" parent="."]
+
+[node name="CactusEnemy" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
+position = Vector2(1204, 7)
+
+[node name="CactusEnemy2" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
+position = Vector2(1258, 6)
+
+[node name="CactusEnemy3" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
+position = Vector2(1279, 57)
+
+[node name="CactusEnemy4" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
+position = Vector2(1214, 49)
 
 [editable path="Environment/PathBlock2/FocusPoint/Dialogue"]
 [editable path="Environment/RespawnPoint"]
