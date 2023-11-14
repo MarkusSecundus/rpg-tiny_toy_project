@@ -21,5 +21,4 @@ func _do_screenshake()->void:
 	camera_effects.do_shake_effect(1.0);
 
 func on_death()->void:
-	print("player just died!");
 	_respawnable.do_respawn();

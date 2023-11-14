@@ -13,6 +13,7 @@ func _ready() -> void:
 	sprite = NodeUtils.get_sibling_of_type(self, Sprite2D, NodeUtils.LOOKUP_FLAGS.RECURSIVE) as Sprite2D;
 
 func do_damage(dmg: float) -> void:
+	print("{0} damaged for {1}".format([get_parent().name, dmg]))
 	self.health -= dmg
 	if dmg > 0.0:
 		do_hurt_effect();

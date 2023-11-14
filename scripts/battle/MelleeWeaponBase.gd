@@ -31,40 +31,45 @@ func should_attack(target: IDamageable)->bool:
 	return target.get_parent() != get_parent() && (!exclude_from_attack || exclude_from_attack.find(target) < 0)
 
 
-var _currently_attacking_set = Dictionary();
-
 var _time_from_last_attack : float;
 func _process(delta: float) -> void:
 	if !self.is_active: return;
 	_time_from_last_attack += delta;
 
-func attack_all()->void:
-	if !self.is_active: return;
+func try_attack_all(attack_anyway:bool=false)->bool:
+	if !self.is_active: return false;
+
+	var did_attack :bool = false;	
+	for node in self.get_overlapping_areas(): 
+		var damageable := _get_damageable(node);
+		if damageable && should_attack(damageable): 
+			did_attack = true;
+			try_attack(damageable);
+	for node in self.get_overlapping_bodies(): 
+		var damageable := _get_damageable(node);
+		if damageable && should_attack(damageable): 
+			did_attack = true;
+			try_attack(damageable);
+	if !did_attack && !attack_anyway: return false
 	_time_from_last_attack = 0.0;
 	self.play_attack_animation();
-	for weak in _currently_attacking_set.values():
-		var ref = (weak as WeakRef).get_ref();
-		if !ref:
-			continue
-		var damageable = ref as IDamageable
-		try_attack(damageable);
-	
+	return did_attack
 
-func _on_entered(target: Node2D)->void:
-	var damageable = _get_damageable(target);
-	if damageable && should_attack(damageable):
-		_currently_attacking_set[damageable] = weakref(damageable);
-		
-func _on_exited(target: Node2D)->void:
-	var damageable = _get_damageable(target);
-	if damageable:
-		_currently_attacking_set.erase(damageable);
-
-func _on_area_entered(area: Area2D) -> void:_on_entered(area);
-func _on_body_entered(body: Node2D) -> void:_on_entered(body);
-
-func _on_area_exited(area: Area2D) -> void:_on_exited(area);
-func _on_body_exited(body: Node2D) -> void:_on_exited(body);
+#func _on_entered(target: Node2D)->void:
+#	var damageable = _get_damageable(target);
+#	if damageable && should_attack(damageable):
+#		_currently_attacking_set[damageable] = weakref(damageable);
+#		
+#func _on_exited(target: Node2D)->void:
+#	var damageable = _get_damageable(target);
+#	if damageable:
+#		_currently_attacking_set.erase(damageable);
+#
+#func _on_area_entered(area: Area2D) -> void:_on_entered(area);
+#func _on_body_entered(body: Node2D) -> void:_on_entered(body);
+#
+#func _on_area_exited(area: Area2D) -> void:_on_exited(area);
+#func _on_body_exited(body: Node2D) -> void:_on_exited(body);
 
 func _get_damageable(collider: Node2D)->IDamageable:
 	return NodeUtils.get_child_of_type(collider, IDamageable) as IDamageable;

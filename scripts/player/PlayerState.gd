@@ -34,7 +34,7 @@ func init_player_on_scene_load(player: PlayerBehavior):
 	if target: player.global_position = target.global_position;
 	set_weapon_availability(_current_weapon_availability);
 
-var _current_weapon_availability: bool = false;
+var _current_weapon_availability: bool = true;
 func set_weapon_availability(available: bool)->void:
 	_current_weapon_availability = available;
 	player_object._set_weapon_availability(available);
@@ -46,4 +46,4 @@ func set_movement_animation_policy(index: int)->void:
 		PlayerBehavior._MOVE_ANIMATION_POLICY_ANIMATED
 	][index];
 
-var current_movement_animation_policy : Callable = PlayerBehavior._MOVE_ANIMATION_POLICY_SIMPLE;
+var current_movement_animation_policy : Callable = PlayerBehavior._MOVE_ANIMATION_POLICY_TWEENED;
