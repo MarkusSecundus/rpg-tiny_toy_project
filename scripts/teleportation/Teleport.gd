@@ -26,13 +26,13 @@ func _unhandled_input(event):
 		
 
 
-func _on_Teleport_area_entered(area):
+func _on_Teleport_area_entered(area:Area2D):
 	if area.is_in_group("Player"):
 		_label.show()
 		activator_teleportable = NodeUtils.get_child_of_type(area, ITeleportable) as ITeleportable;
 
 
-func _on_Teleport_area_exited(area):
+func _on_Teleport_area_exited(area:Area2D):
 	if area.is_in_group("Player"):
 		_label.hide()
 		activator_teleportable = null;
