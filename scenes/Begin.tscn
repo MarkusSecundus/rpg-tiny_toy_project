@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=24 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
 [ext_resource type="Script" path="res://scripts/game_events/SetWeaponAvailable.gd" id="19_7pn3u"]
 [ext_resource type="PackedScene" uid="uid://bx4simgypegg7" path="res://prefabs/SpawnPoint.tscn" id="19_ho61u"]
+[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueSignalsReceivedCondition.gd" id="19_si6xr"]
 [ext_resource type="PackedScene" uid="uid://82ho2wsy1j2w" path="res://prefabs/CactusEnemy.tscn" id="20_pvcjb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3jxor"]
@@ -130,6 +131,7 @@ target = NodePath("../../../../../../../Inhabitants/ImportantSign/ImportantDialo
 value_to_set = true
 
 [node name="PathBlock3" type="TileMap" parent="Environment"]
+position = Vector2(22, 10)
 tile_set = ExtResource("1_4x1x4")
 format = 2
 layer_0/tile_data = PackedInt32Array(327756, 3014657, 23)
@@ -174,9 +176,8 @@ script = ExtResource("15_hs1lv")
 target = NodePath("..")
 
 [node name="Player" parent="." instance=ExtResource("4_gey42")]
-position = Vector2(1248, 29)
+position = Vector2(1101, 120)
 speed = 8.0
-movement_animation_speed_modifier = null
 
 [node name="DialogueMessage" parent="Player/Respawnable" index="0" node_paths=PackedStringArray("next")]
 next = NodePath("IfIDiedAndRespawned")
@@ -187,7 +188,7 @@ on_true = NodePath("IncrementHisText")
 
 [node name="IncrementHisText" type="Node" parent="Player/Respawnable/DialogueMessage/IfIDiedAndRespawned" node_paths=PackedStringArray("new_root", "dialogue_object", "next")]
 script = ExtResource("11_4674h")
-new_root = NodePath("../../../../../Inhabitants/SignBattleIntro/Dialogue/OhYouDied")
+new_root = NodePath("../../../../../Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem")
 dialogue_object = NodePath("../../../../../Inhabitants/SignBattleIntro/Dialogue")
 next = NodePath("../DisableThisCondition")
 
@@ -592,7 +593,7 @@ amount = 30
 process_material = SubResource("ParticleProcessMaterial_l4ao2")
 
 [node name="Dialogue" parent="Inhabitants/SignBattleIntro" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
-dialogue_root = NodePath("FirstSetYourSpawn")
+dialogue_root = NodePath("NowReallyKillThem")
 message = "[Talk to the sign]"
 
 [node name="FirstSetYourSpawn" parent="Inhabitants/SignBattleIntro/Dialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
@@ -711,47 +712,62 @@ new_root = NodePath("Residual")
 speaker_name = "Pompous sign's cousin"
 message = "Go! Kill those good-for-nothings!"
 
-[node name="OhYouDied" parent="Inhabitants/SignBattleIntro/Dialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="NowReallyKillThem" type="Node" parent="Inhabitants/SignBattleIntro/Dialogue" node_paths=PackedStringArray("targets", "on_true", "on_false")]
+script = ExtResource("19_si6xr")
+targets = [NodePath("../../../../TrialEnemies/CactusEnemy"), NodePath("../../../../TrialEnemies/CactusEnemy2"), NodePath("../../../../TrialEnemies/CactusEnemy3"), NodePath("../../../../TrialEnemies/CactusEnemy4")]
+signal_name = &"on_death"
+on_true = NodePath("../GoodYouKilledThemAll")
+on_false = NodePath("IfResidual")
+
+[node name="IfResidual" type="Node" parent="Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem" node_paths=PackedStringArray("on_true", "on_false")]
+script = ExtResource("4_2j133")
+on_true = NodePath("Residual")
+on_false = NodePath("../OhYouDied")
+
+[node name="Residual" parent="Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem/IfResidual" instance=ExtResource("8_c0um4")]
+speaker_name = "Pompous sign's cousin"
+message = "Just press 'F' to attack
+   
+....Now, go and actually kill them"
+
+[node name="OhYouDied" parent="Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("Text1")
 speaker_name = "Pompous sign's cousin"
 message = "Oh, that didn't go as well as I imagined
    
 Maybe I first should have given you some weapon."
 
-[node name="Text1" parent="Inhabitants/SignBattleIntro/Dialogue/OhYouDied" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Text1" parent="Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem/OhYouDied" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../SetWeaponAvaiable")
 speaker_name = "Pompous sign's cousin"
 message = "But whatever.
     
 Here you go..."
 
-[node name="SetWeaponAvaiable" type="Node" parent="Inhabitants/SignBattleIntro/Dialogue/OhYouDied" node_paths=PackedStringArray("particles", "next")]
+[node name="SetWeaponAvaiable" type="Node" parent="Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem/OhYouDied" node_paths=PackedStringArray("particles", "next")]
 script = ExtResource("19_7pn3u")
-particles = NodePath("../../../WeaponEnablerParticleEffect")
+particles = NodePath("../../../../WeaponEnablerParticleEffect")
 delay_time = 1.5
 next = NodePath("../Text2")
 
-[node name="Text2" parent="Inhabitants/SignBattleIntro/Dialogue/OhYouDied" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Text2" parent="Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem/OhYouDied" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../SetResidual")
 speaker_name = "Pompous sign's cousin"
 message = "Just press 'F' to attack
    
 ....Now, go and actually kill them"
 
-[node name="SetResidual" type="Node" parent="Inhabitants/SignBattleIntro/Dialogue/OhYouDied" node_paths=PackedStringArray("new_root")]
-script = ExtResource("11_4674h")
-new_root = NodePath("Residual")
-
-[node name="Residual" parent="Inhabitants/SignBattleIntro/Dialogue/OhYouDied/SetResidual" instance=ExtResource("8_c0um4")]
-speaker_name = "Pompous sign's cousin"
-message = "Just press 'F' to attack
-   
-....Now, go and actually kill them"
+[node name="SetResidual" type="Node" parent="Inhabitants/SignBattleIntro/Dialogue/NowReallyKillThem/OhYouDied" node_paths=PackedStringArray("target")]
+script = ExtResource("15_hs1lv")
+target = NodePath("../../IfResidual")
+value_to_set = true
 
 [node name="GoodYouKilledThemAll" parent="Inhabitants/SignBattleIntro/Dialogue" instance=ExtResource("8_c0um4")]
 next = NodePath("")
 speaker_name = "Pompous sign's cousin"
-message = "Nice..."
+message = "Good...
+you killed them all
+Not just men. Women and children too."
 
 [node name="Txt" parent="Inhabitants/SignBattleIntro/Dialogue" instance=ExtResource("8_c0um4")]
 next = NodePath("")
@@ -760,16 +776,16 @@ message = "Nice..."
 
 [node name="TrialEnemies" type="Node2D" parent="."]
 
-[node name="CactusEnemy" parent="." instance=ExtResource("20_pvcjb")]
+[node name="CactusEnemy" parent="TrialEnemies" instance=ExtResource("20_pvcjb")]
 position = Vector2(1209, 0)
 
-[node name="CactusEnemy2" parent="." instance=ExtResource("20_pvcjb")]
+[node name="CactusEnemy2" parent="TrialEnemies" instance=ExtResource("20_pvcjb")]
 position = Vector2(1274, 8)
 
-[node name="CactusEnemy3" parent="." instance=ExtResource("20_pvcjb")]
+[node name="CactusEnemy3" parent="TrialEnemies" instance=ExtResource("20_pvcjb")]
 position = Vector2(1215, 51)
 
-[node name="CactusEnemy4" parent="." instance=ExtResource("20_pvcjb")]
+[node name="CactusEnemy4" parent="TrialEnemies" instance=ExtResource("20_pvcjb")]
 position = Vector2(1268, 63)
 
 [editable path="Environment/PathBlock2/FocusPoint/Dialogue"]
