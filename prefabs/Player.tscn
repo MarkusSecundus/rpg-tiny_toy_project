@@ -61,7 +61,6 @@ script = ExtResource("9_b7pc7")
 interval_between_attacks = 0.45
 attack_animation = NodePath("Sprite2D")
 exclude_from_attack = [NodePath("../Damageable")]
-autoupdate_facing = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Weapon"]
 z_index = 2

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=22 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -17,9 +17,8 @@
 [ext_resource type="Script" path="res://scripts/game_events/SetPlayerWalkingPolicy.gd" id="13_oc6w6"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueRandomChoice.gd" id="14_m381e"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
-[ext_resource type="PackedScene" uid="uid://dvq2c55s607ee" path="res://prefabs/Cactus.tscn" id="18_dc642"]
+[ext_resource type="Script" path="res://scripts/game_events/SetWeaponAvailable.gd" id="19_7pn3u"]
 [ext_resource type="PackedScene" uid="uid://bx4simgypegg7" path="res://prefabs/SpawnPoint.tscn" id="19_ho61u"]
-[ext_resource type="PackedScene" uid="uid://82ho2wsy1j2w" path="res://prefabs/CactusEnemy.tscn" id="20_ui16h"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3jxor"]
 radius = 30.5245
@@ -115,7 +114,7 @@ might have something to do with this."
 
 [node name="SetDialogueOptionVisible" type="Node" parent="Environment/PathBlock2/FocusPoint/Dialogue/Condition/MaybeItsImportantSignsFault" node_paths=PackedStringArray("target")]
 script = ExtResource("5_eq1ja")
-target = NodePath("../../../../../../../ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents")
+target = NodePath("../../../../../../../Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents")
 value_to_set = true
 
 [node name="YouNeedToExploreTheAreaMore" parent="Environment/PathBlock2/FocusPoint/Dialogue/Condition" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
@@ -126,7 +125,7 @@ you might find some alternate route."
 
 [node name="EnableDialogueAfterthought" type="Node" parent="Environment/PathBlock2/FocusPoint/Dialogue/Condition/YouNeedToExploreTheAreaMore" node_paths=PackedStringArray("target")]
 script = ExtResource("15_hs1lv")
-target = NodePath("../../../../../../../ImportantSign/ImportantDialogue/AreTheseHisTentsCondition")
+target = NodePath("../../../../../../../Inhabitants/ImportantSign/ImportantDialogue/AreTheseHisTentsCondition")
 value_to_set = true
 
 [node name="TeleportFromHouse" parent="Environment" instance=ExtResource("2_8nlqo")]
@@ -139,6 +138,31 @@ message = "Press SPACE to leave."
 script = ExtResource("3_45x0u")
 identifier = "MainEntry"
 
+[node name="RespawnPoint" parent="Environment" instance=ExtResource("19_ho61u")]
+position = Vector2(1130, 74)
+
+[node name="Confirmation" parent="Environment/RespawnPoint/Dialogue" index="4" node_paths=PackedStringArray("next")]
+next = NodePath("../IfHadTalkedToPompousSign")
+
+[node name="IfHadTalkedToPompousSign" type="Node" parent="Environment/RespawnPoint/Dialogue" index="5" node_paths=PackedStringArray("on_true")]
+script = ExtResource("4_2j133")
+on_true = NodePath("IncrementHisText")
+
+[node name="IncrementHisText" type="Node" parent="Environment/RespawnPoint/Dialogue/IfHadTalkedToPompousSign" node_paths=PackedStringArray("new_root", "dialogue_object", "next")]
+script = ExtResource("11_4674h")
+new_root = NodePath("../../../../../Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies")
+dialogue_object = NodePath("../../../../../Inhabitants/SignBattleIntro/DialogueFirstSetSpawn")
+next = NodePath("../DialogueMessage")
+
+[node name="DialogueMessage" parent="Environment/RespawnPoint/Dialogue/IfHadTalkedToPompousSign" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../DisableMonumentCondition")
+speaker_name = "[you]"
+message = "[You succeeded and can now return to the Cousin sign]"
+
+[node name="DisableMonumentCondition" type="Node" parent="Environment/RespawnPoint/Dialogue/IfHadTalkedToPompousSign" node_paths=PackedStringArray("target")]
+script = ExtResource("15_hs1lv")
+target = NodePath("..")
+
 [node name="Player" parent="." instance=ExtResource("4_gey42")]
 position = Vector2(1092, 131)
 speed = 8.0
@@ -148,232 +172,234 @@ position = Vector2(472, 424)
 zoom = Vector2(4, 4)
 to_follow = NodePath("../Player")
 
-[node name="WelcomeSign" parent="." instance=ExtResource("6_80bik")]
+[node name="Inhabitants" type="Node2D" parent="."]
+
+[node name="WelcomeSign" parent="Inhabitants" instance=ExtResource("6_80bik")]
 position = Vector2(484, 393)
 
-[node name="IntroDialogue" parent="WelcomeSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+[node name="IntroDialogue" parent="Inhabitants/WelcomeSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
 dialogue_root = NodePath("Intro1")
 message = "Greetings,
 I am just a humble wooden sign, but if you want to talk to me,
 press *SPACE*"
 
-[node name="Intro1" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Intro1" parent="Inhabitants/WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Intro2")
 speaker_name = "Humble wooden sign"
 message = "It seems you are another one of those soulless husks who come here, rife with ambition."
 
-[node name="Intro2" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Intro2" parent="Inhabitants/WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Intro3")
 speaker_name = "Humble wooden sign"
 message = "Seeking to become an actual character in a videogame, are you?
 Maybe even one that would be controlled by the player?"
 
-[node name="Intro3" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Intro3" parent="Inhabitants/WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../DialogueBranch")
 speaker_name = "Humble wooden sign"
 message = "...well, if that's the case, there's a long path ahead of you"
 
-[node name="DialogueBranch" parent="WelcomeSign/IntroDialogue" instance=ExtResource("9_grff7")]
+[node name="DialogueBranch" parent="Inhabitants/WelcomeSign/IntroDialogue" instance=ExtResource("9_grff7")]
 visible = false
 speaker_name = "Humble wooden sign"
 message = "Do you have what it takes?"
 
-[node name="Yes" parent="WelcomeSign/IntroDialogue/DialogueBranch" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+[node name="Yes" parent="Inhabitants/WelcomeSign/IntroDialogue/DialogueBranch" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 offset_top = 362.0
 offset_bottom = 403.0
 message = "YES"
 next = NodePath("../../IfYes")
 
-[node name="No" parent="WelcomeSign/IntroDialogue/DialogueBranch" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+[node name="No" parent="Inhabitants/WelcomeSign/IntroDialogue/DialogueBranch" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 message = "I don't think so.."
 next = NodePath("../../IfNo")
 
-[node name="IfNo" parent="WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
+[node name="IfNo" parent="Inhabitants/WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
 speaker_name = "Humble wooden sign"
 message = "Ha!, I thought so
 
 If that's the case, you can stay here as long as you want.
 Make yourself comfortable."
 
-[node name="IfYes" parent="WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="IfYes" parent="Inhabitants/WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("ActionChangeRoot")
 message = "OK..........................................................
 I'm really looking forward to seeing you succeed   :D
 
 But anyway, you can go on ahead, I'll make a path for you"
 
-[node name="ActionChangeRoot" type="Node" parent="WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("new_root", "next")]
+[node name="ActionChangeRoot" type="Node" parent="Inhabitants/WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("new_root", "next")]
 script = ExtResource("11_4674h")
 new_root = NodePath("../../ResidualDialogue")
 next = NodePath("../ClearObstacle")
 
-[node name="ClearObstacle" type="Node" parent="WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("obstacle_to_clear", "camera_focus_point")]
+[node name="ClearObstacle" type="Node" parent="Inhabitants/WelcomeSign/IntroDialogue/IfYes" node_paths=PackedStringArray("obstacle_to_clear", "camera_focus_point")]
 script = ExtResource("12_426do")
-obstacle_to_clear = NodePath("../../../../Environment/PathBlock1")
-camera_focus_point = NodePath("../../../../Environment/PathBlock1/FocusPoint")
+obstacle_to_clear = NodePath("../../../../../Environment/PathBlock1")
+camera_focus_point = NodePath("../../../../../Environment/PathBlock1/FocusPoint")
 
-[node name="ResidualDialogue" parent="WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
+[node name="ResidualDialogue" parent="Inhabitants/WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
 speaker_name = "Humble wooden sign"
 message = "Go on ahead, and good luck on your path"
 
-[node name="Sign_YouCanWalk" parent="." instance=ExtResource("6_80bik")]
+[node name="Sign_YouCanWalk" parent="Inhabitants" instance=ExtResource("6_80bik")]
 position = Vector2(740, 343)
 
-[node name="OnWalkingAnimChangeParticles" type="GPUParticles2D" parent="Sign_YouCanWalk"]
+[node name="OnWalkingAnimChangeParticles" type="GPUParticles2D" parent="Inhabitants/Sign_YouCanWalk"]
 self_modulate = Color(0.223529, 0.517647, 0.290196, 1)
 emitting = false
 amount = 30
 process_material = SubResource("ParticleProcessMaterial_l4ao2")
 
-[node name="Dialogue_YouCanWalk" parent="Sign_YouCanWalk" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+[node name="Dialogue_YouCanWalk" parent="Inhabitants/Sign_YouCanWalk" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
 dialogue_root = NodePath("Text")
 message = "[Talk to the sign]"
 
-[node name="Text" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Text" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Text2")
 speaker_name = "Pompous wooden sign"
 message = "Congratulations!
 It looks that you are able to walk. Most of the oothers didn't make it this far."
 
-[node name="Text2" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Text2" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Text3")
 speaker_name = "Pompous wooden sign"
 message = "Since that's the case, It might not be that wasteful to reward you -"
 
-[node name="Text3" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Text3" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../ChangeWalkingAnimation")
 speaker_name = "Pompous wooden sign"
 message = "With a proper walking animation!"
 
-[node name="ChangeWalkingAnimation" type="Node" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("particles", "next")]
+[node name="ChangeWalkingAnimation" type="Node" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("particles", "next")]
 script = ExtResource("13_oc6w6")
 policy_index = 1
 particles = NodePath("../../OnWalkingAnimChangeParticles")
 next = NodePath("../Text4")
 
-[node name="Text4" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Text4" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../TextOutro")
 speaker_name = "Pompous wooden sign"
 message = "Here you go"
 
-[node name="TextOutro" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="TextOutro" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../SwitchTo_ResidualChangeBack")
 speaker_name = "Pompous wooden sign"
 message = "You can now continue north-east
 My cousin lives there. Tell him 'Pompous wooden sign' 
 sent you and he'll take care of you next"
 
-[node name="SwitchTo_ResidualChangeBack" type="Node" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("new_root")]
+[node name="SwitchTo_ResidualChangeBack" type="Node" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("new_root")]
 script = ExtResource("11_4674h")
 new_root = NodePath("../ResidualDialogue_ChangeBack")
 
-[node name="ResidualDialogue_ChangeBack" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" instance=ExtResource("9_grff7")]
+[node name="ResidualDialogue_ChangeBack" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" instance=ExtResource("9_grff7")]
 visible = false
 speaker_name = "Pompous wooden sign"
 message = "In case you didn't feel well with your current way of walking, I can change you back"
 
-[node name="Yes" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+[node name="Yes" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 offset_top = 365.0
 offset_bottom = 406.0
 message = "Yes, change me back please"
 next = NodePath("ChangeWalkingAnimation")
 
-[node name="ChangeWalkingAnimation" type="Node" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack/Yes" node_paths=PackedStringArray("particles", "next")]
+[node name="ChangeWalkingAnimation" type="Node" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack/Yes" node_paths=PackedStringArray("particles", "next")]
 script = ExtResource("13_oc6w6")
 particles = NodePath("../../../../OnWalkingAnimChangeParticles")
 next = NodePath("../Text4")
 
-[node name="Text4" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Text4" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../SwitchTo_ResidualChangeForward")
 speaker_name = "Pompous wooden sign"
 message = "Here you go"
 
-[node name="SwitchTo_ResidualChangeForward" type="Node" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack/Yes" node_paths=PackedStringArray("new_root")]
+[node name="SwitchTo_ResidualChangeForward" type="Node" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack/Yes" node_paths=PackedStringArray("new_root")]
 script = ExtResource("11_4674h")
 new_root = NodePath("../../../ResidualDialogue_ChangeForward")
 
-[node name="No" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack" instance=ExtResource("10_jnj37")]
+[node name="No" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeBack" instance=ExtResource("10_jnj37")]
 message = "No, thanks"
 
-[node name="ResidualDialogue_ChangeForward" parent="Sign_YouCanWalk/Dialogue_YouCanWalk" instance=ExtResource("9_grff7")]
+[node name="ResidualDialogue_ChangeForward" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" instance=ExtResource("9_grff7")]
 visible = false
 speaker_name = "Majestic wooden sign"
 message = "In case you changed your mind, I can let you be properly animated again."
 
-[node name="Yes" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+[node name="Yes" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 offset_top = 365.0
 offset_bottom = 406.0
 message = "Yes please"
 next = NodePath("ChangeWalkingAnimation")
 
-[node name="ChangeWalkingAnimation" type="Node" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward/Yes" node_paths=PackedStringArray("particles", "next")]
+[node name="ChangeWalkingAnimation" type="Node" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward/Yes" node_paths=PackedStringArray("particles", "next")]
 script = ExtResource("13_oc6w6")
 policy_index = 1
 particles = NodePath("../../../../OnWalkingAnimChangeParticles")
 next = NodePath("../../../Text4")
 
-[node name="HereYouGo" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="HereYouGo" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../../SwitchTo_ResidualChangeBack")
 speaker_name = "Pompous wooden sign"
 message = "Here you go"
 
-[node name="No" parent="Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward" instance=ExtResource("10_jnj37")]
+[node name="No" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward" instance=ExtResource("10_jnj37")]
 message = "No. Who needs that?"
 
-[node name="GrumpySign" parent="." instance=ExtResource("6_80bik")]
+[node name="GrumpySign" parent="Inhabitants" instance=ExtResource("6_80bik")]
 position = Vector2(1090, 658)
 
-[node name="GrumpyDialogue" parent="GrumpySign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+[node name="GrumpyDialogue" parent="Inhabitants/GrumpySign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
 dialogue_root = NodePath("BeingGrumpy")
 message = "[This wooden sign doesn't seem much happy to see you]"
 
-[node name="BeingGrumpy" parent="GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="BeingGrumpy" parent="Inhabitants/GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Realization")
 speaker_name = "Grumpy wooden sign"
 message = "Get out of my property!
 What I do with these mushrooms is none of your business!"
 
-[node name="Realization" parent="GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Realization" parent="Inhabitants/GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../ActionChangeRoot")
 speaker_name = "[you]"
 message = "Your presence here doesn't seem much appreciated
 Let's rather head north-east as you were told"
 
-[node name="ActionChangeRoot" type="Node" parent="GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("new_root")]
+[node name="ActionChangeRoot" type="Node" parent="Inhabitants/GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("new_root")]
 script = ExtResource("11_4674h")
 new_root = NodePath("../ResidualDialogue")
 
-[node name="ResidualDialogue" parent="GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="ResidualDialogue" parent="Inhabitants/GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Realization")
 speaker_name = "Grumpy wooden sign"
 message = "Grrrrrrrrrrrrr........."
 
-[node name="ImportantSign" parent="." instance=ExtResource("6_80bik")]
+[node name="ImportantSign" parent="Inhabitants" instance=ExtResource("6_80bik")]
 position = Vector2(1271, 397)
 
-[node name="ImportantDialogue" parent="ImportantSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+[node name="ImportantDialogue" parent="Inhabitants/ImportantSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
 dialogue_root = NodePath("SellingSomething")
 message = "[This sign seems to have something very important to do. Better not waste his time.]"
 
-[node name="SellingSomething" parent="ImportantSign/ImportantDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="SellingSomething" parent="Inhabitants/ImportantSign/ImportantDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../SetAwarenessOfTents")
 speaker_name = "Important wooden sign"
 message = "Greetings, fellow traveler!
 Where better to get some rest, than at Important wooden sign's tent hotel!
 One night is only 10 gold."
 
-[node name="SetAwarenessOfTents" type="Node" parent="ImportantSign/ImportantDialogue" node_paths=PackedStringArray("target", "next")]
+[node name="SetAwarenessOfTents" type="Node" parent="Inhabitants/ImportantSign/ImportantDialogue" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("15_hs1lv")
-target = NodePath("../../../Environment/PathBlock2/FocusPoint/Dialogue/Condition")
+target = NodePath("../../../../Environment/PathBlock2/FocusPoint/Dialogue/Condition")
 value_to_set = true
 next = NodePath("../ShouldYouBuy")
 
-[node name="ShouldYouBuy" parent="ImportantSign/ImportantDialogue" instance=ExtResource("9_grff7")]
+[node name="ShouldYouBuy" parent="Inhabitants/ImportantSign/ImportantDialogue" instance=ExtResource("9_grff7")]
 visible = false
 speaker_name = "[you]"
 message = "[You have no idea what  'gold' means and 'getting some rest' is currently not your priority anyway]"
 
-[node name="AboutTheTents" parent="ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+[node name="AboutTheTents" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 visible = false
 offset_left = 372.0
 offset_top = 305.0
@@ -382,92 +408,92 @@ offset_bottom = 346.0
 message = "Your tents are blocking the way"
 next = NodePath("Response")
 
-[node name="Response" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Response" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../ClearTheTents")
 speaker_name = "Important wooden sign"
 message = "Oh, you mean on the path south-east?
 I completely forgot about these."
 
-[node name="ClearTheTents" type="Node" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("obstacle_to_clear", "camera_focus_point", "next")]
+[node name="ClearTheTents" type="Node" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("obstacle_to_clear", "camera_focus_point", "next")]
 script = ExtResource("12_426do")
-obstacle_to_clear = NodePath("../../../../../Environment/PathBlock2")
-camera_focus_point = NodePath("../../../../../Environment/PathBlock2/FocusPoint")
+obstacle_to_clear = NodePath("../../../../../../Environment/PathBlock2")
+camera_focus_point = NodePath("../../../../../../Environment/PathBlock2/FocusPoint")
 buildup_seconds = 2.0
 next = NodePath("../Response2")
 
-[node name="Response2" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Response2" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../DisableThisOption")
 speaker_name = "Important wooden sign"
 message = "They should be taken care of...
 Good luck on your path.
 Don't forget to return here someday."
 
-[node name="DisableThisOption" type="Node" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("target", "next")]
+[node name="DisableThisOption" type="Node" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("5_eq1ja")
 target = NodePath("..")
 next = NodePath("../DisableAfterthought")
 
-[node name="DisableAfterthought" type="Node" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("target", "next")]
+[node name="DisableAfterthought" type="Node" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("15_hs1lv")
 target = NodePath("../../../AreTheseHisTentsCondition")
 next = NodePath("../../../ActionChangeRoot")
 
-[node name="Yes" parent="ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+[node name="Yes" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 offset_top = 355.0
 offset_bottom = 396.0
 message = "Wonderful idea"
 next = NodePath("You")
 
-[node name="You" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="You" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Response")
 speaker_name = "[you]"
 message = "Give me whatever it is you are selling, pretty please!"
 
-[node name="Response" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Response" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../../ActionChangeRoot")
 speaker_name = "Important wooden sign"
 message = "Unfortunately, I can't sell you anything,
 reason being you have no gold.
 But in case you get some, come back any time."
 
-[node name="No" parent="ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+[node name="No" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 message = "No thanks"
 next = NodePath("Response")
 
-[node name="Response" parent="ImportantSign/ImportantDialogue/ShouldYouBuy/No" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Response" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/No" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../../ActionChangeRoot")
 speaker_name = "Important wooden sign"
 message = "Come back anytime if you change your mind."
 
-[node name="ActionChangeRoot" type="Node" parent="ImportantSign/ImportantDialogue" node_paths=PackedStringArray("next")]
+[node name="ActionChangeRoot" type="Node" parent="Inhabitants/ImportantSign/ImportantDialogue" node_paths=PackedStringArray("next")]
 script = ExtResource("11_4674h")
 new_message = "[This sign is always happy to make some gold of trusting travelers]"
 next = NodePath("../AreTheseHisTentsCondition")
 
-[node name="AreTheseHisTentsCondition" type="Node" parent="ImportantSign/ImportantDialogue" node_paths=PackedStringArray("on_true")]
+[node name="AreTheseHisTentsCondition" type="Node" parent="Inhabitants/ImportantSign/ImportantDialogue" node_paths=PackedStringArray("on_true")]
 script = ExtResource("4_2j133")
 on_true = NodePath("DialogueMessage")
 
-[node name="DialogueMessage" parent="ImportantSign/ImportantDialogue/AreTheseHisTentsCondition" instance=ExtResource("8_c0um4")]
+[node name="DialogueMessage" parent="Inhabitants/ImportantSign/ImportantDialogue/AreTheseHisTentsCondition" instance=ExtResource("8_c0um4")]
 speaker_name = "[you]"
 message = "You have already seen some tents similar to these elsewhere
  - they were blocking the way.
 Maybe you should check them out again."
 
-[node name="ReligiousSign" parent="." instance=ExtResource("6_80bik")]
+[node name="ReligiousSign" parent="Inhabitants" instance=ExtResource("6_80bik")]
 position = Vector2(776, 569)
 
-[node name="Sprite2D" parent="ReligiousSign" index="2"]
+[node name="Sprite2D" parent="Inhabitants/ReligiousSign" index="2"]
 visible = false
 
-[node name="ReligiousDialog" parent="ReligiousSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+[node name="ReligiousDialog" parent="Inhabitants/ReligiousSign" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
 dialogue_root = NodePath("PrayerOptions")
 message = "[This sign is saying something for himself in an unknown language]"
 
-[node name="PrayerOptions" type="Node" parent="ReligiousSign/ReligiousDialog"]
+[node name="PrayerOptions" type="Node" parent="Inhabitants/ReligiousSign/ReligiousDialog"]
 script = ExtResource("14_m381e")
 
-[node name="DiesIrae" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="DiesIrae" parent="Inhabitants/ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../YourThoughts")
 speaker_name = "Religious stone sign"
 message = "Dies iræ, dies illa, dies tribulationis et angustiæ, 
@@ -475,7 +501,7 @@ dies calamitatis et miseriæ, dies tenebrarum et caliginis,
 dies nebulæ et turbinis, dies tubæ et clangoris 
 super civitates munitas et super angulos excelsos."
 
-[node name="Lacrymosa" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Lacrymosa" parent="Inhabitants/ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../YourThoughts")
 speaker_name = "Religious stone sign"
 message = "Lacrimosa dies illa. Qua resurget ex favilla
@@ -483,7 +509,7 @@ Judicandus homo reus. Huic ergo parce, Deus:
 Pie Jesu Domine, Dona eis requiem. 
 Amen"
 
-[node name="VulgataJeremiah1_16" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="VulgataJeremiah1_16" parent="Inhabitants/ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../YourThoughts")
 speaker_name = "Religious stone sign"
 message = "...et loquar judicia mea cum eis
@@ -491,7 +517,7 @@ super omnem malitiam eorum qui dereliquerunt me,
 et libaverunt diis alienis,
 et adoraverunt opus manuum suarum..."
 
-[node name="Rybovka" parent="ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+[node name="Rybovka" parent="Inhabitants/ReligiousSign/ReligiousDialog/PrayerOptions" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../YourThoughts")
 speaker_name = "Religious stone sign"
 message = "Vzhuru bratri, jenom cerstve vstavejte!
@@ -499,21 +525,139 @@ K Betlemu se se mnou honem vydejte!
 Pospicham ted zvestovat velikou radost,
 nelenujte jen vstavat, spatrite jasnost..."
 
-[node name="YourThoughts" parent="ReligiousSign/ReligiousDialog" instance=ExtResource("8_c0um4")]
+[node name="YourThoughts" parent="Inhabitants/ReligiousSign/ReligiousDialog" instance=ExtResource("8_c0um4")]
 speaker_name = "[You]"
 message = "[You don't want to interrupt whatever is going on here]"
 
-[node name="Cactus" parent="." instance=ExtResource("18_dc642")]
-position = Vector2(1193, 6)
+[node name="SignBattleIntro" parent="Inhabitants" instance=ExtResource("6_80bik")]
+modulate = Color(0, 0.823529, 0.956863, 1)
+self_modulate = Color(0.290196, 0.137255, 0.172549, 1)
+position = Vector2(1070, 102)
 
-[node name="SpawnPoint" parent="." instance=ExtResource("19_ho61u")]
-position = Vector2(1176, 130)
+[node name="WeaponEnablerParticleEffect" type="GPUParticles2D" parent="Inhabitants/SignBattleIntro"]
+self_modulate = Color(0.223529, 0.517647, 0.290196, 1)
+emitting = false
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_l4ao2")
 
-[node name="CactusEnemy" parent="." instance=ExtResource("20_ui16h")]
-position = Vector2(1052, 131)
+[node name="DialogueFirstSetSpawn" parent="Inhabitants/SignBattleIntro" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+dialogue_root = NodePath("FirstSetYourSpawn")
+message = "[Talk to the sign]"
 
-[node name="CactusEnemy2" parent="." instance=ExtResource("20_ui16h")]
-position = Vector2(1097, 100)
+[node name="FirstSetYourSpawn" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("Text2")
+speaker_name = "Pompous sign's cousin"
+message = "Hi, what took you so long?"
+
+[node name="Text2" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/FirstSetYourSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text3")
+speaker_name = "Pompous sign's cousin"
+message = "Pompous wooden sign already told me everything.
+Let's just get this over with"
+
+[node name="Text3" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/FirstSetYourSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text4")
+speaker_name = "Pompous sign's cousin"
+message = "My task here is to introduce you 
+to the basics of combat."
+
+[node name="Text4" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/FirstSetYourSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text5")
+speaker_name = "Pompous sign's cousin"
+message = "But before we get to that, there are some formalities to take care of."
+
+[node name="Text5" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/FirstSetYourSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../SetPayRespectsCondition")
+speaker_name = "Pompous sign's cousin"
+message = "Just next to me, there's a memorial monument of the unknown soldier.
+     
+Go there and pay your respects!"
+
+[node name="SetPayRespectsCondition" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/FirstSetYourSpawn" node_paths=PackedStringArray("target", "next")]
+script = ExtResource("15_hs1lv")
+target = NodePath("../../../../../Environment/RespawnPoint/Dialogue/IfHadTalkedToPompousSign")
+value_to_set = true
+next = NodePath("../SetToResidual")
+
+[node name="SetToResidual" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/FirstSetYourSpawn" node_paths=PackedStringArray("new_root")]
+script = ExtResource("11_4674h")
+new_root = NodePath("Residual")
+
+[node name="Residual" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/FirstSetYourSpawn/SetToResidual" instance=ExtResource("8_c0um4")]
+speaker_name = "Pompous sign's cousin"
+message = "Go! Pay your respects!"
+
+[node name="GoodNowGoKillThoseEnemies" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("Text")
+speaker_name = "Pompous sign's cousin"
+message = "Congrats!
+In case you someday  happened to die, you will just respawn here, at that monument."
+
+[node name="Text" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text2")
+speaker_name = "Pompous sign's cousin"
+message = "That is the curse laid upon you husks.
+Whenever you die, you just get reborn..."
+
+[node name="Text2" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text3")
+speaker_name = "Pompous sign's cousin"
+message = "...Over and over, each day, until you finally give up...."
+
+[node name="Text3" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text4")
+speaker_name = "Pompous sign's cousin"
+message = "... and keep laying on ground, trying desperately to 
+just ignore the fact of your existence and hope that makes it cease to be..."
+
+[node name="Text4" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text5")
+speaker_name = "Pompous sign's cousin"
+message = "... or get consumed by anger, attacking anything and anyone in sight."
+
+[node name="Text5" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text6")
+speaker_name = "Pompous sign's cousin"
+message = "..............Sorry, I got carried away maybe a bit too much"
+
+[node name="Text6" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text7")
+speaker_name = "Pompous sign's cousin"
+message = "In any case, I keep a bunch of those anger-fueled husks just over there, guarded by a fence.
+Their hatred so dense, it shaped their physical form over the course of millenias 
+to resemble a cactus."
+
+[node name="Text7" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../Text8")
+speaker_name = "Pompous sign's cousin"
+message = "Go there and try to kill them so that i can see what you're made of."
+
+[node name="Text8" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" instance=ExtResource("8_c0um4")]
+speaker_name = "Pompous sign's cousin"
+message = "Don't worry, they'll respawn... 
+...eventually...
+     
+Let me just open the gate for you..."
+
+[node name="OhYouDied" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" instance=ExtResource("8_c0um4")]
+next = NodePath("")
+speaker_name = "Pompous sign's cousin"
+message = "Nice..."
+
+[node name="SetWeaponAvaiable" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied" node_paths=PackedStringArray("particles")]
+script = ExtResource("19_7pn3u")
+particles = NodePath("../../../WeaponEnablerParticleEffect")
+
+[node name="GoodYouKilledThemAll" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" instance=ExtResource("8_c0um4")]
+next = NodePath("")
+speaker_name = "Pompous sign's cousin"
+message = "Nice..."
+
+[node name="Txt" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" instance=ExtResource("8_c0um4")]
+next = NodePath("")
+speaker_name = "Pompous sign's cousin"
+message = "Nice..."
 
 [editable path="Environment/PathBlock2/FocusPoint/Dialogue"]
-[editable path="ReligiousSign"]
+[editable path="Environment/RespawnPoint"]
+[editable path="Inhabitants/ReligiousSign"]
