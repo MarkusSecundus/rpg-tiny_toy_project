@@ -802,7 +802,7 @@ next = NodePath("../SetResidual")
 speaker_name = "Pompous sign's cousin"
 message = "Now go.
    
-It will get you to another world. One more similar to an actual videogame, 
+That portal will send you to another world. One more similar to an actual videogame, 
 whose protagonist you aspire to become one day."
 
 [node name="SetResidual" type="Node" parent="Inhabitants/SignBattleIntro/Dialogue/GoodYouKilledThemAll" node_paths=PackedStringArray("new_root")]
