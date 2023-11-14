@@ -1,7 +1,7 @@
 extends DamageableBase
 class_name PlayerDamageable
 
-var _spawn_point: Node2D ;
+var _spawn_point: Node2D ; 
 var _respawnable: IRespawnable;
 
 func get_health()-> float: return PlayerState.health;

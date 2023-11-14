@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=22 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
@@ -19,7 +19,6 @@
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
 [ext_resource type="Script" path="res://scripts/game_events/SetWeaponAvailable.gd" id="19_7pn3u"]
 [ext_resource type="PackedScene" uid="uid://bx4simgypegg7" path="res://prefabs/SpawnPoint.tscn" id="19_ho61u"]
-[ext_resource type="PackedScene" uid="uid://82ho2wsy1j2w" path="res://prefabs/CactusEnemy.tscn" id="20_wbhvi"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3jxor"]
 radius = 30.5245
@@ -193,6 +192,9 @@ next = NodePath("../DisableThisCondition")
 [node name="DisableThisCondition" type="Node" parent="Player/Respawnable/DialogueMessage/IfIDiedAndRespawned" node_paths=PackedStringArray("target")]
 script = ExtResource("15_hs1lv")
 target = NodePath("..")
+
+[node name="Weapon" parent="Player" index="8" node_paths=PackedStringArray("exclude_from_attack")]
+exclude_from_attack = [null]
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("to_follow") instance=ExtResource("5_3rbs5")]
 position = Vector2(472, 424)
@@ -735,18 +737,6 @@ speaker_name = "Pompous sign's cousin"
 message = "Nice..."
 
 [node name="TrialEnemies" type="Node2D" parent="."]
-
-[node name="CactusEnemy" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
-position = Vector2(1204, 7)
-
-[node name="CactusEnemy2" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
-position = Vector2(1258, 6)
-
-[node name="CactusEnemy3" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
-position = Vector2(1279, 57)
-
-[node name="CactusEnemy4" parent="TrialEnemies" instance=ExtResource("20_wbhvi")]
-position = Vector2(1214, 49)
 
 [editable path="Environment/PathBlock2/FocusPoint/Dialogue"]
 [editable path="Environment/RespawnPoint"]

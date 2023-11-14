@@ -28,7 +28,7 @@ func set_facing(direction_x:float):
 
 
 func should_attack(target: IDamageable)->bool: 
-	return !exclude_from_attack || exclude_from_attack.find(target) < 0
+	return target.get_parent() != get_parent() && (!exclude_from_attack || exclude_from_attack.find(target) < 0)
 
 
 var _currently_attacking_set = Dictionary();
@@ -53,7 +53,7 @@ func attack_all()->void:
 func _on_entered(target: Node2D)->void:
 	var damageable = _get_damageable(target);
 	if damageable && should_attack(damageable):
-		_currently_attacking_set[damageable] = weakref(damageable);#DatastructUtils.HASHSET_PLACEHOLDER_VALUE;
+		_currently_attacking_set[damageable] = weakref(damageable);
 		
 func _on_exited(target: Node2D)->void:
 	var damageable = _get_damageable(target);

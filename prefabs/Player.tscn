@@ -54,13 +54,12 @@ script = ExtResource("6_jpjee")
 [node name="DialogueBox" parent="Respawnable" instance=ExtResource("8_c0h85")]
 visible = false
 
-[node name="Weapon" type="Area2D" parent="." node_paths=PackedStringArray("attack_animation", "exclude_from_attack")]
+[node name="Weapon" type="Area2D" parent="." node_paths=PackedStringArray("attack_animation")]
 z_index = 2
 position = Vector2(10, 0)
 script = ExtResource("9_b7pc7")
 interval_between_attacks = 0.45
 attack_animation = NodePath("Sprite2D")
-exclude_from_attack = [NodePath("../Damageable")]
 
 [node name="Sprite2D" type="Sprite2D" parent="Weapon"]
 z_index = 2
