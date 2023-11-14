@@ -148,14 +148,15 @@ script = ExtResource("3_45x0u")
 identifier = "MainEntry"
 
 [node name="RespawnPoint" parent="Environment" instance=ExtResource("19_ho61u")]
-position = Vector2(1130, 74)
+position = Vector2(1132, 159)
 
 [node name="Confirmation" parent="Environment/RespawnPoint/Dialogue" index="4" node_paths=PackedStringArray("next")]
 next = NodePath("../IfHadTalkedToPompousSign")
 
-[node name="IfHadTalkedToPompousSign" type="Node" parent="Environment/RespawnPoint/Dialogue" index="5" node_paths=PackedStringArray("on_true")]
+[node name="IfHadTalkedToPompousSign" type="Node" parent="Environment/RespawnPoint/Dialogue" index="5" node_paths=PackedStringArray("on_true", "on_false")]
 script = ExtResource("4_2j133")
 on_true = NodePath("IncrementHisText")
+on_false = NodePath("../../../../Player/Respawnable/DialogueMessage/IfIDiedAndRespawned")
 
 [node name="IncrementHisText" type="Node" parent="Environment/RespawnPoint/Dialogue/IfHadTalkedToPompousSign" node_paths=PackedStringArray("new_root", "dialogue_object", "next")]
 script = ExtResource("11_4674h")
@@ -175,6 +176,23 @@ target = NodePath("..")
 [node name="Player" parent="." instance=ExtResource("4_gey42")]
 position = Vector2(1092, 131)
 speed = 8.0
+
+[node name="DialogueMessage" parent="Player/Respawnable" index="0" node_paths=PackedStringArray("next")]
+next = NodePath("IfIDiedAndRespawned")
+
+[node name="IfIDiedAndRespawned" type="Node" parent="Player/Respawnable/DialogueMessage" index="0" node_paths=PackedStringArray("on_true")]
+script = ExtResource("4_2j133")
+on_true = NodePath("IncrementHisText")
+
+[node name="IncrementHisText" type="Node" parent="Player/Respawnable/DialogueMessage/IfIDiedAndRespawned" node_paths=PackedStringArray("new_root", "dialogue_object", "next")]
+script = ExtResource("11_4674h")
+new_root = NodePath("../../../../../Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied")
+dialogue_object = NodePath("../../../../../Inhabitants/SignBattleIntro/DialogueFirstSetSpawn")
+next = NodePath("../DisableThisCondition")
+
+[node name="DisableThisCondition" type="Node" parent="Player/Respawnable/DialogueMessage/IfIDiedAndRespawned" node_paths=PackedStringArray("target")]
+script = ExtResource("15_hs1lv")
+target = NodePath("..")
 
 [node name="Camera3D" parent="." node_paths=PackedStringArray("to_follow") instance=ExtResource("5_3rbs5")]
 position = Vector2(472, 424)
@@ -550,7 +568,7 @@ amount = 30
 process_material = SubResource("ParticleProcessMaterial_l4ao2")
 
 [node name="DialogueFirstSetSpawn" parent="Inhabitants/SignBattleIntro" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
-dialogue_root = NodePath("FirstSetYourSpawn")
+dialogue_root = NodePath("OhYouDied")
 message = "[Talk to the sign]"
 
 [node name="FirstSetYourSpawn" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
@@ -653,6 +671,12 @@ Let me just open the gate for you..."
 script = ExtResource("12_426do")
 obstacle_to_clear = NodePath("../../../../../Environment/PathBlock3")
 camera_focus_point = NodePath("../../../../../Environment/PathBlock3/FocusPoint")
+next = NodePath("../SetRespawnDialogSwitch")
+
+[node name="SetRespawnDialogSwitch" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("target", "next")]
+script = ExtResource("15_hs1lv")
+target = NodePath("../../../../../Player/Respawnable/DialogueMessage/IfIDiedAndRespawned")
+value_to_set = true
 next = NodePath("../SetResidual")
 
 [node name="SetResidual" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/GoodNowGoKillThoseEnemies" node_paths=PackedStringArray("new_root")]
@@ -663,14 +687,42 @@ new_root = NodePath("Residual")
 speaker_name = "Pompous sign's cousin"
 message = "Go! Kill those good-for-nothings!"
 
-[node name="OhYouDied" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" instance=ExtResource("8_c0um4")]
-next = NodePath("")
+[node name="OhYouDied" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("Text1")
 speaker_name = "Pompous sign's cousin"
-message = "Nice..."
+message = "Oh, that didn't go as well as I imagined
+   
+Maybe I first should have given you some weapon."
 
-[node name="SetWeaponAvaiable" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied" node_paths=PackedStringArray("particles")]
+[node name="Text1" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../SetWeaponAvaiable")
+speaker_name = "Pompous sign's cousin"
+message = "But whatever.
+    
+Here you go..."
+
+[node name="SetWeaponAvaiable" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied" node_paths=PackedStringArray("particles", "next")]
 script = ExtResource("19_7pn3u")
 particles = NodePath("../../../WeaponEnablerParticleEffect")
+delay_time = 1.5
+next = NodePath("../Text2")
+
+[node name="Text2" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../SetResidual")
+speaker_name = "Pompous sign's cousin"
+message = "Just press 'F' to attack
+   
+....Now, go and actually kill them"
+
+[node name="SetResidual" type="Node" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied" node_paths=PackedStringArray("new_root")]
+script = ExtResource("11_4674h")
+new_root = NodePath("Residual")
+
+[node name="Residual" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn/OhYouDied/SetResidual" instance=ExtResource("8_c0um4")]
+speaker_name = "Pompous sign's cousin"
+message = "Just press 'F' to attack
+   
+....Now, go and actually kill them"
 
 [node name="GoodYouKilledThemAll" parent="Inhabitants/SignBattleIntro/DialogueFirstSetSpawn" instance=ExtResource("8_c0um4")]
 next = NodePath("")
@@ -698,4 +750,5 @@ position = Vector2(1214, 49)
 
 [editable path="Environment/PathBlock2/FocusPoint/Dialogue"]
 [editable path="Environment/RespawnPoint"]
+[editable path="Player"]
 [editable path="Inhabitants/ReligiousSign"]

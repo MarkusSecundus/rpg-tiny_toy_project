@@ -7,7 +7,7 @@ func _ready() -> void:
 
 func do_start(on_finished: Callable)->void: 
 	if options.size() <= 0:
-		on_finished.call(self);
+		if on_finished: on_finished.call(self);
 		return;
 	var choice_index = randi_range(0, options.size()-1);
 	var chosen = options[choice_index]
