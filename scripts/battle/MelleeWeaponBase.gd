@@ -6,6 +6,7 @@ class_name MelleeWeaponBase
 @export var interval_between_attacks: float = 1.0;
 @export var attack_animation : IAnimation;
 @export var exclude_from_attack: Array[IDamageable];
+@export var autoupdate_facing: bool = true;
 
 func try_attack(target: IDamageable)->void:
 	target.do_damage(damage);
@@ -23,8 +24,14 @@ func set_facing(right_side: bool):
 	var sprite = $Sprite2D;
 	sprite.flip_h = !sprite.flip_h; 
 	
-
-
+var _last_parent_position_x: float;
+func _autoupdate_facing()->void:
+	var current_x = get_parent().position.x;
+	var direction = current_x - _last_parent_position_x;
+	_last_parent_position_x = current_x;
+	if !autoupdate_facing: return;
+	if(direction > 0): set_facing(true);
+	elif(direction <0):set_facing(false);
 
 func should_attack(target: IDamageable)->bool: 
 	return !exclude_from_attack || exclude_from_attack.find(target) < 0
@@ -34,6 +41,7 @@ var _currently_attacking_set = Dictionary();
 
 var _time_from_last_attack : float;
 func _process(delta: float) -> void:
+	_autoupdate_facing();
 	if !self.is_active: return;
 	_time_from_last_attack += delta;
 
