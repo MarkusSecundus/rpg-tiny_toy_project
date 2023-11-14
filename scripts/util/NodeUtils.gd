@@ -70,3 +70,8 @@ static func get_siblings_of_type(node: Node, child_type, flags := LOOKUP_FLAGS.N
 	if(!node): return [];
 	return get_children_of_type(node.get_parent(), child_type, flags);
 	
+
+static var _counter: int = 0;
+static func get_unique_id()->int: 
+	_counter += 1;
+	return _counter;

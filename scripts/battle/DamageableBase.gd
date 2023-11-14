@@ -8,6 +8,7 @@ var sprite: Sprite2D;
 
 
 func _ready() -> void:
+	super._ready();
 	InterfaceUtils.report_interface_instantiated_error(self, DamageableBase);
 	sprite = NodeUtils.get_sibling_of_type(self, Sprite2D, NodeUtils.LOOKUP_FLAGS.RECURSIVE) as Sprite2D;
 

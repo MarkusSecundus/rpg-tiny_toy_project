@@ -26,32 +26,29 @@ func _process(delta: float) -> void:
 func attack_all()->void:
 	_time_from_last_attack = 0.0;
 	self.play_attack_animation();
-	var invalid_refs = null
-	for weak in _currently_attacking_set:
+	for weak in _currently_attacking_set.values():
 		var ref = (weak as WeakRef).get_ref();
-		if !ref: 
-			invalid_refs = DatastructUtils.add_to_list(invalid_refs, weak);
+		if !ref:
 			continue
 		var damageable = ref as IDamageable
 		try_attack(damageable);
-	if invalid_refs:
-		for invalid in invalid_refs:
-			print("removing invalid weakref {0}".format([invalid]));
-			_currently_attacking_set.erase(invalid);
 	
 
 func _on_entered(target: Node2D)->void:
-	var damageable = NodeUtils.get_child_of_type(target, IDamageable) as IDamageable;
+	var damageable = _get_damageable(target);
 	if damageable && should_attack(damageable):
-		_currently_attacking_set[weakref(damageable)] = "fdsfd"#DatastructUtils.HASHSET_PLACEHOLDER_VALUE;
+		_currently_attacking_set[damageable] = weakref(damageable);#DatastructUtils.HASHSET_PLACEHOLDER_VALUE;
 		
 func _on_exited(target: Node2D)->void:
-	var damageable = NodeUtils.get_child_of_type(target, IDamageable) as IDamageable;
+	var damageable = _get_damageable(target);
 	if damageable:
-		_currently_attacking_set.erase(weakref(damageable));
+		_currently_attacking_set.erase(damageable);
 
 func _on_area_entered(area: Area2D) -> void:_on_entered(area);
 func _on_body_entered(body: Node2D) -> void:_on_entered(body);
 
 func _on_area_exited(area: Area2D) -> void:_on_exited(area);
 func _on_body_exited(body: Node2D) -> void:_on_exited(body);
+
+func _get_damageable(collider: Node2D)->IDamageable:
+	return NodeUtils.get_child_of_type(collider, IDamageable) as IDamageable;

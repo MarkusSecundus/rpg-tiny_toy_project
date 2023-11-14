@@ -512,5 +512,8 @@ position = Vector2(1176, 130)
 [node name="CactusEnemy" parent="." instance=ExtResource("20_ui16h")]
 position = Vector2(1052, 131)
 
+[node name="CactusEnemy2" parent="." instance=ExtResource("20_ui16h")]
+position = Vector2(1097, 100)
+
 [editable path="Environment/PathBlock2/FocusPoint/Dialogue"]
 [editable path="ReligiousSign"]
