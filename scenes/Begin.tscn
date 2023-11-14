@@ -129,6 +129,7 @@ target = NodePath("../../../../../../../Inhabitants/ImportantSign/ImportantDialo
 value_to_set = true
 
 [node name="PathBlock3" type="TileMap" parent="Environment"]
+position = Vector2(16, 14)
 tile_set = ExtResource("1_4x1x4")
 format = 2
 layer_0/tile_data = PackedInt32Array(327756, 3014657, 23)
