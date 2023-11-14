@@ -3,6 +3,8 @@ class_name IDamageable
 
 var unique_id:int;
 
+signal on_should_die(this: IDamageable);
+
 func _ready() -> void:
 	unique_id = NodeUtils.get_unique_id(); 
 	print("{0} got unique id {1}".format([name, unique_id]));
@@ -10,7 +12,7 @@ func _ready() -> void:
 
 func do_damage(dmg: float) -> void: InterfaceUtils.report_not_implemented_error(do_damage);
 
-func on_death()->void: InterfaceUtils.report_not_implemented_error(on_death);
+func do_die()->void: InterfaceUtils.report_not_implemented_error(do_die);
 
 
 func get_health()->float: return InterfaceUtils.report_not_implemented_error(get_health);

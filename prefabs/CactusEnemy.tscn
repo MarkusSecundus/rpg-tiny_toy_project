@@ -65,6 +65,7 @@ shape = SubResource("CircleShape2D_nemca")
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
 
+[connection signal="on_should_die" from="Damageable" to="." method="do_die"]
 [connection signal="area_entered" from="EnemyDetectionArea" to="." method="_enter_detection_zone"]
 [connection signal="area_exited" from="EnemyDetectionArea" to="." method="_leave_detection_zone"]
 [connection signal="body_entered" from="EnemyDetectionArea" to="." method="_enter_detection_zone"]

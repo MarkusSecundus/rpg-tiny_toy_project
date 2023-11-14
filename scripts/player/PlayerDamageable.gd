@@ -20,5 +20,6 @@ func _do_screenshake()->void:
 	if !camera_effects: return;
 	camera_effects.do_shake_effect(1.0);
 
-func on_death()->void:
+func do_die()->void:
+	super.do_die();
 	_respawnable.do_respawn();

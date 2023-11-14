@@ -18,8 +18,10 @@ func do_damage(dmg: float) -> void:
 	if dmg > 0.0:
 		do_hurt_effect();
 	if self.health <= 0.0:
-		on_death();
+		do_die();
 
+func do_die():
+	self.on_should_die.emit(self);
 
 func do_hurt_effect()->void:
 	_do_blink_red();

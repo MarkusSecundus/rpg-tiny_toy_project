@@ -11,6 +11,14 @@ var _raycaster:RayCast2D:
 var _weapon:MelleeWeaponBase:
 	get: return $Weapon;
 
+
+signal on_death();
+
+
+
+
+
+
 func _ready() -> void:
 	pass
 
@@ -23,6 +31,11 @@ func _process(delta: float) -> void:
 	
 	_perform_move(direction * speed, delta);
 
+
+func do_die(this: IDamageable=null):
+	on_death.emit();
+	self.queue_free();
+	
 
 
 func _perform_move(offset: Vector2, delta: float)->void:
