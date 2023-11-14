@@ -21,6 +21,8 @@ var _raycaster : RayCast2D:
 	get: return $RayCast2D;
 var _move_timer: Timer:
 	get: return $MoveTimer;
+var _weapon: MelleeWeaponBase:
+	get: return $Weapon;
 
 func _ready():
 	# set timer interval according to the speed
@@ -47,6 +49,10 @@ func set_actual_global_position(global_position: Vector2)->void:
 	self.global_position = global_position
 	self.actual_position = position;
 
+func _update_weapon_direction(move_direction: Vector2):
+	if move_direction.x > 0:_weapon.set_facing(true);
+	elif move_direction.x < 0:_weapon.set_facing(false);
+
 var actual_position : Vector2;
 func perform_tile_move_(direction: Vector2):
 	actual_position += direction * TILE_SIZE; 
@@ -54,6 +60,7 @@ func perform_tile_move_(direction: Vector2):
 	moved.emit()
 
 func try_move_tile(direction: Vector2):
+	_update_weapon_direction(direction);
 	_raycaster.position = actual_position - self.position;
 	_raycaster.target_position = direction * TILE_SIZE
 	_raycaster.force_raycast_update()
@@ -79,6 +86,12 @@ func _on_MoveTimer_timeout():
 	last_action = ""
 	last_dir = Vector2.ZERO
 	_move_timer.stop()
+
+func _set_weapon_availability(available: bool)->void:
+	var weapon := $Weapon as MelleeWeaponBase;
+	weapon.is_active = available;
+	if available:weapon.show();
+	else: weapon.hide();
 
 static func _MOVE_ANIMATION_POLICY_SIMPLE(this: PlayerBehavior, target_position: Vector2)->void:
 	this.position = target_position;

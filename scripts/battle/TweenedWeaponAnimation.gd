@@ -13,6 +13,14 @@ func play_animation():
 	var original_scale := self.scale;
 	var original_position = self.position;
 	
+	var rotation_deg := self.rotation_deg;
+	var scale_change := self.scale_change;
+	var position_offset := self.position_offset;
+	var self_sprite:= self as Node as Sprite2D;
+	if self_sprite && self_sprite.flip_h:
+		rotation_deg = -rotation_deg;
+		position_offset.x = -position_offset.x;
+	
 	var new_scale := Vector2(original_scale.x*scale_change.x, original_scale.y*scale_change.y);
 	var segment_duration = duration_seconds/2;
 	

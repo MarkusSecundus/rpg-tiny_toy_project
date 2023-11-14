@@ -1,8 +1,8 @@
 extends Node
 class_name IDamageable
 
-
 var unique_id:int;
+
 func _ready() -> void:
 	unique_id = NodeUtils.get_unique_id(); 
 	print("{0} got unique id {1}".format([name, unique_id]));

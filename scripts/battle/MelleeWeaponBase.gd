@@ -1,6 +1,7 @@
 extends Area2D
 class_name MelleeWeaponBase
 
+@export var is_active: bool = true;
 @export var damage: float = 10.0;
 @export var interval_between_attacks: float = 1.0;
 @export var attack_animation : IAnimation;
@@ -13,6 +14,18 @@ func play_attack_animation():
 	if attack_animation:
 		attack_animation.play_animation();
 
+
+var _is_on_right_side = true;
+func set_facing(right_side: bool):
+	if _is_on_right_side == right_side: return;
+	_is_on_right_side = right_side;
+	position.x = -position.x;
+	var sprite = $Sprite2D;
+	sprite.flip_h = !sprite.flip_h; 
+	
+
+
+
 func should_attack(target: IDamageable)->bool: 
 	return !exclude_from_attack || exclude_from_attack.find(target) < 0
 
@@ -21,9 +34,11 @@ var _currently_attacking_set = Dictionary();
 
 var _time_from_last_attack : float;
 func _process(delta: float) -> void:
+	if !self.is_active: return;
 	_time_from_last_attack += delta;
 
 func attack_all()->void:
+	if !self.is_active: return;
 	_time_from_last_attack = 0.0;
 	self.play_attack_animation();
 	for weak in _currently_attacking_set.values():

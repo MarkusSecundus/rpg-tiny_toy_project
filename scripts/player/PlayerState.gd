@@ -32,7 +32,12 @@ func init_player_on_scene_load(player: PlayerBehavior):
 	player_object = player;
 	var target = TeleportTarget.get_teleport_target(_teleport_target_identifier);
 	if target: player.global_position = target.global_position;
+	set_weapon_availability(_current_weapon_availability);
 
+var _current_weapon_availability: bool = true;
+func set_weapon_availability(available: bool)->void:
+	_current_weapon_availability = available;
+	player_object._set_weapon_availability(available);
 
 func set_movement_animation_policy(index: int)->void:
 	current_movement_animation_policy = [
