@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4bnydu2kl8q3"]
+
+[ext_resource type="PackedScene" uid="uid://c0c846n847nfu" path="res://prefabs/InfoPanelProp.tscn" id="1_cnq7n"]
+[ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="2_ushgc"]
+
+[node name="Blacksmith" instance=ExtResource("1_cnq7n")]
+
+[node name="Sprite2D" parent="." index="2"]
+texture = ExtResource("2_ushgc")
+region_rect = Rect2(16.4846, 102.62, 17.2967, 16.2157)
