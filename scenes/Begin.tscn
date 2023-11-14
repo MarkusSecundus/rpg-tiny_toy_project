@@ -244,12 +244,32 @@ next = NodePath("../../IfYes")
 message = "I don't think so.."
 next = NodePath("../../IfNo")
 
-[node name="IfNo" parent="Inhabitants/WelcomeSign/IntroDialogue" instance=ExtResource("8_c0um4")]
+[node name="DialogueBranchResidual" parent="Inhabitants/WelcomeSign/IntroDialogue" instance=ExtResource("9_grff7")]
+visible = false
+speaker_name = "Humble wooden sign"
+message = "Well, did you change your mind?"
+
+[node name="Yes" parent="Inhabitants/WelcomeSign/IntroDialogue/DialogueBranchResidual" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+offset_top = 362.0
+offset_bottom = 403.0
+message = "YES"
+next = NodePath("../../IfYes")
+
+[node name="No" parent="Inhabitants/WelcomeSign/IntroDialogue/DialogueBranchResidual" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
+message = "I don't think so.."
+next = NodePath("../../IfNo")
+
+[node name="IfNo" parent="Inhabitants/WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("ChangeRoot")
 speaker_name = "Humble wooden sign"
 message = "Ha!, I thought so
 
 If that's the case, you can stay here as long as you want.
 Make yourself comfortable."
+
+[node name="ChangeRoot" type="Node" parent="Inhabitants/WelcomeSign/IntroDialogue/IfNo" node_paths=PackedStringArray("new_root")]
+script = ExtResource("11_4674h")
+new_root = NodePath("../../DialogueBranchResidual")
 
 [node name="IfYes" parent="Inhabitants/WelcomeSign/IntroDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("ActionChangeRoot")
@@ -289,7 +309,7 @@ message = "[Talk to the sign]"
 next = NodePath("../Text2")
 speaker_name = "Pompous wooden sign"
 message = "Congratulations!
-It looks that you are able to walk. Most of the oothers didn't make it this far."
+It looks that you are able to walk. Most of the others didn't even make it this far."
 
 [node name="Text2" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../Text3")
@@ -366,7 +386,7 @@ next = NodePath("ChangeWalkingAnimation")
 script = ExtResource("13_oc6w6")
 policy_index = 1
 particles = NodePath("../../../../OnWalkingAnimChangeParticles")
-next = NodePath("../../../Text4")
+next = NodePath("../HereYouGo")
 
 [node name="HereYouGo" parent="Inhabitants/Sign_YouCanWalk/Dialogue_YouCanWalk/ResidualDialogue_ChangeForward/Yes" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../../../SwitchTo_ResidualChangeBack")
@@ -392,8 +412,8 @@ What I do with these mushrooms is none of your business!"
 [node name="Realization" parent="Inhabitants/GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
 next = NodePath("../ActionChangeRoot")
 speaker_name = "[you]"
-message = "Your presence here doesn't seem much appreciated
-Let's rather head north-east as you were told"
+message = "[Your presence here doesn't seem much appreciated
+Let's rather head north-east as you were told]"
 
 [node name="ActionChangeRoot" type="Node" parent="Inhabitants/GrumpySign/GrumpyDialogue" node_paths=PackedStringArray("new_root")]
 script = ExtResource("11_4674h")
