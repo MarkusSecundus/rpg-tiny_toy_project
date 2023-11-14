@@ -17,21 +17,24 @@ func play_attack_animation():
 
 
 var _is_on_right_side = true;
-func set_facing(right_side: bool):
+func set_facing(direction_x:float):
+	var sgn = sign(direction_x);
+	if sgn == 0: return;
+	var right_side : bool = sign(direction_x)>0
 	if _is_on_right_side == right_side: return;
 	_is_on_right_side = right_side;
 	position.x = -position.x;
 	var sprite = $Sprite2D;
 	sprite.flip_h = !sprite.flip_h; 
-	
+
+
 var _last_parent_position_x: float;
 func _autoupdate_facing()->void:
 	var current_x = get_parent().position.x;
 	var direction = current_x - _last_parent_position_x;
 	_last_parent_position_x = current_x;
 	if !autoupdate_facing: return;
-	if(direction > 0): set_facing(true);
-	elif(direction <0):set_facing(false);
+	set_facing(direction);
 
 func should_attack(target: IDamageable)->bool: 
 	return !exclude_from_attack || exclude_from_attack.find(target) < 0

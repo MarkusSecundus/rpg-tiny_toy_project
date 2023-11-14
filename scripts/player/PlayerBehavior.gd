@@ -56,6 +56,7 @@ func perform_tile_move_(direction: Vector2):
 	moved.emit()
 
 func try_move_tile(direction: Vector2):
+	_weapon.set_facing(direction.x);
 	_raycaster.position = actual_position - self.position;
 	_raycaster.target_position = direction * TILE_SIZE
 	_raycaster.force_raycast_update()

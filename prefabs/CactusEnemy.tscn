@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://82ho2wsy1j2w"]
+[gd_scene load_steps=11 format=3 uid="uid://82ho2wsy1j2w"]
 
 [ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="1_o7jmf"]
 [ext_resource type="Script" path="res://scripts/battle/enemy_ai/BasicChargerEnemyAI.gd" id="1_u6s6s"]
@@ -14,9 +14,13 @@ radius = 7.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_oapxy"]
 radius = 4.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nemca"]
+radius = 49.69
+
 [node name="CactusEnemy" type="StaticBody2D"]
 script = ExtResource("1_u6s6s")
 target_group = &"Player"
+speed = 50.0
 
 [node name="GridAligner" type="Node" parent="."]
 script = ExtResource("1_o7jmf")
@@ -54,7 +58,18 @@ position_offset = Vector2(5, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Weapon"]
 shape = SubResource("CircleShape2D_oapxy")
 
+[node name="EnemyDetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetectionArea"]
+shape = SubResource("CircleShape2D_nemca")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+
 [connection signal="area_entered" from="Weapon" to="Weapon" method="_on_area_entered"]
 [connection signal="area_exited" from="Weapon" to="Weapon" method="_on_area_exited"]
 [connection signal="body_entered" from="Weapon" to="Weapon" method="_on_body_entered"]
 [connection signal="body_exited" from="Weapon" to="Weapon" method="_on_body_exited"]
+[connection signal="area_entered" from="EnemyDetectionArea" to="." method="_enter_detection_zone"]
+[connection signal="area_exited" from="EnemyDetectionArea" to="." method="_leave_detection_zone"]
+[connection signal="body_entered" from="EnemyDetectionArea" to="." method="_enter_detection_zone"]
+[connection signal="body_exited" from="EnemyDetectionArea" to="." method="_leave_detection_zone"]

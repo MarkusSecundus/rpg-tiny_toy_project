@@ -5,6 +5,9 @@ extends Node2D
 @export var near_offsets: Array[Vector2] = [Vector2(Constants.TILE_SIZE, 0), Vector2(-Constants.TILE_SIZE, 0)]
 @export var negligible_distance: float = 0.5;
 
+var _raycast:RayCast2D:
+	get: return $RayCast2D;
+
 func _ready() -> void:
 	pass
 
@@ -19,13 +22,17 @@ func _process(delta: float) -> void:
 
 
 
+func _perform_move(offset: Vector2)->void:
+	pass
+
 func _get_nearest_enemy(global_position: Vector2)->Node2D:
-	return DatastructUtils.find_min(_current_enemies.values(), 
+	var weak := DatastructUtils.find_min(_current_enemies.values(), 
 		func(weak:WeakRef):
 			var ref = weak.get_ref() as Node2D;
 			if !ref: return INF;
 			return global_position.distance_squared_to(ref.global_position);
-	);
+	) as WeakRef;
+	return weak.get_ref() if weak else null;
 
 func _get_nearest_enemy_position(global_position: Vector2)->Vector2:
 	var enemy := _get_nearest_enemy(global_position);
