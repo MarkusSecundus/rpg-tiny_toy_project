@@ -23,12 +23,15 @@ func do_transition_animation(callback:Callable=Callable()):
 	if _transition_tween && _transition_tween.is_running():
 		return;
 	var original_color = _transition_texture.modulate;
+	_transition_texture.show();
+	
 	_transition_tween = create_tween();	
 	_transition_tween.set_ease(Tween.EASE_OUT);
 	_transition_tween.tween_property(_transition_texture, "modulate", Color.BLACK, transition_speed_seconds);
 	if callback: CoroutineUtils.forget_and_fire_after_seconds(self, transition_speed_seconds, callback);
 	_transition_tween.tween_interval(wait_during_transition_seconds);
 	_transition_tween.tween_property(_transition_texture, "modulate", original_color, transition_speed_seconds);
+	CoroutineUtils.forget_and_fire_after_seconds(self, transition_speed_seconds*2, func():_transition_texture.hide());
 	
 
 

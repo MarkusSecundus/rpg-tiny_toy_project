@@ -6,7 +6,7 @@ var self_canvas: CanvasLayer:
 
 func _ready() -> void:
 	super._ready();
-	self_canvas.hide();
+	#self_canvas.hide();
 
 func on_input(event: InputEvent)->void:pass
 

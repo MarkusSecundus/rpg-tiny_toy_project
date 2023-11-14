@@ -38,6 +38,7 @@ value = 100.0
 show_percentage = false
 
 [node name="TransitionTexture" type="TextureRect" parent="."]
+visible = false
 modulate = Color(0, 0, 0, 0)
 top_level = true
 visibility_layer = 3

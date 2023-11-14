@@ -20,7 +20,7 @@ func do_start(on_finished: Callable):
 	dialogue_box.display_text(message, func(_d):on_print_finished(), speaker_name)
 	
 	
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if !_is_running: return;
 	if event is InputEventKey: get_viewport().set_input_as_handled();
 	if dialogue_box && dialogue_box.displaying_is_in_progress():

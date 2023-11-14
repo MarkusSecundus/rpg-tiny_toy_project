@@ -174,7 +174,7 @@ script = ExtResource("15_hs1lv")
 target = NodePath("..")
 
 [node name="Player" parent="." instance=ExtResource("4_gey42")]
-position = Vector2(1092, 131)
+position = Vector2(452, 408)
 speed = 8.0
 
 [node name="DialogueMessage" parent="Player/Respawnable" index="0" node_paths=PackedStringArray("next")]
