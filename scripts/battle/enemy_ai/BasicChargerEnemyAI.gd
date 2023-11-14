@@ -4,9 +4,12 @@ extends Node2D
 @export var speed: float = 1.0;
 @export var near_offsets: Array[Vector2] = [Vector2(Constants.TILE_SIZE, 0), Vector2(-Constants.TILE_SIZE, 0)]
 @export var negligible_distance: float = 0.5;
+@export var raycast_avoidance_multiplier: float = 0.1;
 
-var _raycast:RayCast2D:
+var _raycaster:RayCast2D:
 	get: return $RayCast2D;
+var _weapon:MelleeWeaponBase:
+	get: return $Weapon;
 
 func _ready() -> void:
 	pass
@@ -18,12 +21,16 @@ func _process(delta: float) -> void:
 	if distance.length() <= negligible_distance: return;
 	var direction = distance.normalized();
 	
-	self.position += direction * speed * delta;
+	_perform_move(direction * speed, delta);
 
 
 
-func _perform_move(offset: Vector2)->void:
-	pass
+func _perform_move(offset: Vector2, delta: float)->void:
+	if _weapon: _weapon.set_facing(offset.x);
+	_raycaster.target_position = offset * raycast_avoidance_multiplier;
+	_raycaster.force_raycast_update()
+	if _raycaster.is_colliding(): return;
+	self.position += offset * delta;
 
 func _get_nearest_enemy(global_position: Vector2)->Node2D:
 	var weak := DatastructUtils.find_min(_current_enemies.values(), 

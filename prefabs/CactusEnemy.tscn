@@ -43,6 +43,7 @@ position = Vector2(10, 0)
 script = ExtResource("4_j7tir")
 attack_animation = NodePath("Sprite2D")
 exclude_from_attack = [NodePath("../Damageable")]
+autoupdate_facing = null
 
 [node name="Sprite2D" type="Sprite2D" parent="Weapon"]
 z_index = 2
