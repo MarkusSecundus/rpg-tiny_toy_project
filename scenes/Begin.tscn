@@ -1,8 +1,6 @@
-[gd_scene load_steps=24 format=3 uid="uid://bbyhsruq2lju3"]
+[gd_scene load_steps=25 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
-[ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="2_8nlqo"]
-[ext_resource type="Script" path="res://scripts/teleportation/TeleportTarget.gd" id="3_45x0u"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueSimpleCondition.gd" id="4_2j133"]
 [ext_resource type="PackedScene" uid="uid://cnly8rx3dgsy4" path="res://prefabs/Player.tscn" id="4_gey42"]
 [ext_resource type="PackedScene" uid="uid://b4t40w81b266p" path="res://prefabs/Camera.tscn" id="5_3rbs5"]
@@ -17,6 +15,7 @@
 [ext_resource type="Script" path="res://scripts/game_events/SetPlayerWalkingPolicy.gd" id="13_oc6w6"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueRandomChoice.gd" id="14_m381e"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
+[ext_resource type="Script" path="res://scripts/game_events/TeleportDialogueAction.gd" id="19_4qi1t"]
 [ext_resource type="Script" path="res://scripts/game_events/SetWeaponAvailable.gd" id="19_7pn3u"]
 [ext_resource type="PackedScene" uid="uid://bx4simgypegg7" path="res://prefabs/SpawnPoint.tscn" id="19_ho61u"]
 [ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueSignalsReceivedCondition.gd" id="19_si6xr"]
@@ -40,6 +39,12 @@ angular_velocity_min = 25.15
 angular_velocity_max = 62.88
 orbit_velocity_min = 0.0
 orbit_velocity_max = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_peicn"]
+size = Vector2(19, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_da3kn"]
+size = Vector2(49, 77)
 
 [node name="House" type="Node2D"]
 
@@ -136,7 +141,6 @@ target = NodePath("../../../../../../../Inhabitants/ImportantSign/ImportantDialo
 value_to_set = true
 
 [node name="PathBlock3" type="TileMap" parent="Environment"]
-position = Vector2(22, 10)
 tile_set = ExtResource("1_4x1x4")
 format = 2
 layer_0/tile_data = PackedInt32Array(327756, 3014657, 23)
@@ -151,16 +155,6 @@ layer_0/tile_data = PackedInt32Array(-393150, 196609, 4, -393151, 196609, 4, -32
 
 [node name="Node2D" type="Node2D" parent="Environment/PathBlock4"]
 position = Vector2(1019, -142)
-
-[node name="TeleportFromHouse" parent="Environment" instance=ExtResource("2_8nlqo")]
-position = Vector2(515, 313)
-next_scene = "res://scenes/World.tscn"
-teleport_target = "HouseDoor"
-message = "Press SPACE to leave."
-
-[node name="TeleportTarget" type="Node2D" parent="Environment/TeleportFromHouse"]
-script = ExtResource("3_45x0u")
-identifier = "MainEntry"
 
 [node name="RespawnPoint" parent="Environment" instance=ExtResource("19_ho61u")]
 position = Vector2(1132, 159)
@@ -189,7 +183,7 @@ script = ExtResource("15_hs1lv")
 target = NodePath("..")
 
 [node name="Player" parent="." instance=ExtResource("4_gey42")]
-position = Vector2(1101, 120)
+position = Vector2(453, 436)
 speed = 8.0
 
 [node name="DialogueMessage" parent="Player/Respawnable" index="0" node_paths=PackedStringArray("next")]
@@ -606,7 +600,7 @@ amount = 30
 process_material = SubResource("ParticleProcessMaterial_l4ao2")
 
 [node name="Dialogue" parent="Inhabitants/SignBattleIntro" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
-dialogue_root = NodePath("NowReallyKillThem")
+dialogue_root = NodePath("FirstSetYourSpawn")
 message = "[Talk to the sign]"
 
 [node name="FirstSetYourSpawn" parent="Inhabitants/SignBattleIntro/Dialogue" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
@@ -820,6 +814,40 @@ next = NodePath("")
 speaker_name = "Pompous sign's cousin"
 message = "Nice..."
 
+[node name="ThePortal" parent="Inhabitants" instance=ExtResource("6_80bik")]
+position = Vector2(1018, -128)
+
+[node name="CollisionShape2D" parent="Inhabitants/ThePortal" index="1"]
+position = Vector2(-194, -182)
+shape = SubResource("RectangleShape2D_peicn")
+
+[node name="Sprite2D" parent="Inhabitants/ThePortal" index="2"]
+visible = false
+
+[node name="PortalEntryDialog" parent="Inhabitants/ThePortal" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
+dialogue_root = NodePath("YourThoughts")
+message = "[ENTER THE PORTAL]"
+
+[node name="CollisionShape2D" parent="Inhabitants/ThePortal/PortalEntryDialog" index="0"]
+position = Vector2(-2.5, -39.5)
+shape = SubResource("RectangleShape2D_da3kn")
+
+[node name="YourThoughts" parent="Inhabitants/ThePortal/PortalEntryDialog" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../TheEndForNow")
+speaker_name = "[You]"
+message = "[You enter the portal and leave the last signs of this surreal world behind]"
+
+[node name="TheEndForNow" parent="Inhabitants/ThePortal/PortalEntryDialog" node_paths=PackedStringArray("next") instance=ExtResource("8_c0um4")]
+next = NodePath("../TeleportAction")
+speaker_name = "[You]"
+message = "THE END
+   
+   
+(for now)"
+
+[node name="TeleportAction" type="Node" parent="Inhabitants/ThePortal/PortalEntryDialog"]
+script = ExtResource("19_4qi1t")
+
 [node name="TrialEnemies" type="Node2D" parent="."]
 
 [node name="CactusEnemy" parent="TrialEnemies" instance=ExtResource("20_pvcjb")]
@@ -838,3 +866,5 @@ position = Vector2(1268, 63)
 [editable path="Environment/RespawnPoint"]
 [editable path="Player"]
 [editable path="Inhabitants/ReligiousSign"]
+[editable path="Inhabitants/ThePortal"]
+[editable path="Inhabitants/ThePortal/PortalEntryDialog"]
