@@ -486,7 +486,7 @@ next = NodePath("../DisableThisOption")
 speaker_name = "Important wooden sign"
 message = "They should be taken care of...
 Good luck on your path.
-Don't forget to return here someday."
+Don't forget to return here someday to spend money!"
 
 [node name="DisableThisOption" type="Node" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy/AboutTheTents" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("5_eq1ja")
@@ -514,7 +514,7 @@ next = NodePath("../../../ActionChangeRoot")
 speaker_name = "Important wooden sign"
 message = "Unfortunately, I can't sell you anything,
 reason being you have no gold.
-But in case you get some, come back any time."
+But in case you acquire some, come back any time."
 
 [node name="No" parent="Inhabitants/ImportantSign/ImportantDialogue/ShouldYouBuy" node_paths=PackedStringArray("next") instance=ExtResource("10_jnj37")]
 message = "No thanks"
