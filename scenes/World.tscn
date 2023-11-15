@@ -1,9 +1,11 @@
-[gd_scene load_steps=13 format=3 uid="uid://ds8leq4e402x"]
+[gd_scene load_steps=15 format=3 uid="uid://ds8leq4e402x"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://cnly8rx3dgsy4" path="res://prefabs/Player.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://b4t40w81b266p" path="res://prefabs/Camera.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/teleportation/TeleportTarget.gd" id="3_bclpf"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="4_hu0x6"]
 [ext_resource type="PackedScene" uid="uid://dvq2c55s607ee" path="res://prefabs/Cactus.tscn" id="5"]
 [ext_resource type="PackedScene" uid="uid://bmdeddq4vad76" path="res://prefabs/InfoPanel.tscn" id="6"]
 [ext_resource type="PackedScene" uid="uid://c4bnydu2kl8q3" path="res://prefabs/NPCs/Blacksmith.tscn" id="7_hws85"]
@@ -37,7 +39,7 @@ layer_2/modulate = Color(1, 1, 1, 1)
 layer_2/y_sort_enabled = false
 layer_2/y_sort_origin = 0
 layer_2/z_index = 2
-layer_2/tile_data = PackedInt32Array(1507357, 851969, 15, 1507356, 917505, 15, 1507358, 1048577, 15, 1441822, 1245185, 15, 1376286, 1245185, 15, 1441820, 1114113, 15, 1376284, 1114113, 15, 1441821, 1179649, 15, 1376285, 1179649, 15, 1310749, 1179649, 15, 1310748, 851969, 21, 1310750, 851969, 65557, 1638429, 1507329, 9, 1638431, 1507329, 9, 1769503, 1507329, 9, 1769501, 1507329, 9, 1900573, 1507329, 9, 1900575, 1507329, 9, 1048588, 1179649, 9, 1048591, 1179649, 9, 1376271, 1179649, 9, 1441804, 1179649, 9, 1179661, 1179649, 9, 1114124, 983041, 9, 1310734, 983041, 9, 1376269, 1048577, 9, 1507343, 1048577, 9, 1245199, 1048577, 9, 1245196, 1048577, 9, 1114126, 1048577, 9, 589854, 983041, 9, 524320, 983041, 9, 917551, 983041, 9, 917548, 851969, 9, 852011, 851969, 9, 786477, 851969, 9, 917552, 851969, 10, 983088, 851969, 11)
+layer_2/tile_data = PackedInt32Array(1507356, 917505, 15, 1507358, 1048577, 15, 1441822, 1245185, 15, 1376286, 1245185, 15, 1441820, 1114113, 15, 1376284, 1114113, 15, 1441821, 1179649, 15, 1376285, 1179649, 15, 1310749, 1179649, 15, 1310748, 851969, 21, 1310750, 851969, 65557, 1638429, 1507329, 9, 1638431, 1507329, 9, 1769503, 1507329, 9, 1769501, 1507329, 9, 1900573, 1507329, 9, 1900575, 1507329, 9, 1048588, 1179649, 9, 1048591, 1179649, 9, 1376271, 1179649, 9, 1441804, 1179649, 9, 1179661, 1179649, 9, 1114124, 983041, 9, 1310734, 983041, 9, 1376269, 1048577, 9, 1507343, 1048577, 9, 1245199, 1048577, 9, 1245196, 1048577, 9, 1114126, 1048577, 9, 589854, 983041, 9, 524320, 983041, 9, 917551, 983041, 9, 917548, 851969, 9, 852011, 851969, 9, 786477, 851969, 9, 917552, 851969, 10, 983088, 851969, 11, 1507357, 851969, 15)
 layer_3/name = "top decor"
 layer_3/enabled = true
 layer_3/modulate = Color(1, 1, 1, 1)
@@ -55,6 +57,15 @@ layer_4/tile_data = PackedInt32Array()
 
 [node name="TeleportToHouse" parent="Environment" instance=ExtResource("4")]
 position = Vector2(472, 384)
+teleport_target = "MainEntry"
+
+[node name="TeleportTarget" type="Node2D" parent="Environment/TeleportToHouse"]
+position = Vector2(0, -6)
+script = ExtResource("3_bclpf")
+identifier = "HouseDoor"
+
+[node name="GridAligner" type="Node" parent="Environment/TeleportToHouse/TeleportTarget"]
+script = ExtResource("4_hu0x6")
 
 [node name="Cacti" type="Node2D" parent="Environment"]
 z_index = 4

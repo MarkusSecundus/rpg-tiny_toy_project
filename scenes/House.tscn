@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://bn1nuedl8yvma"]
+[gd_scene load_steps=7 format=3 uid="uid://bn1nuedl8yvma"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://b4t40w81b266p" path="res://prefabs/Camera.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cnly8rx3dgsy4" path="res://prefabs/Player.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/teleportation/TeleportTarget.gd" id="3_jlo5o"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="4_y6w8c"]
 
 [node name="House" type="Node2D"]
 
@@ -13,27 +14,31 @@
 [node name="BottomLayer" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1")
 format = 2
-layer_0/tile_data = PackedInt32Array(1703964, 524289, 3, 1703965, 524289, 3, 1703966, 524289, 3, 1703967, 524289, 3, 1638431, 524289, 2, 1638430, 524289, 3, 1638429, 524289, 2, 1638428, 524289, 3, 1769501, 327681, 11, 1703963, 524289, 3, 1638427, 524289, 2, 1572891, 524289, 2, 1572892, 524289, 2, 1572893, 524289, 3, 1572894, 524289, 2, 1572895, 524289, 2, 1507359, 524289, 3, 1507358, 524289, 2, 1507357, 524289, 2, 1507356, 524289, 2, 1507355, 524289, 3, 1441819, 524289, 2, 1441820, 524289, 3, 1441821, 524289, 2, 1441822, 524289, 3, 1441823, 524289, 3)
+layer_0/tile_data = PackedInt32Array(1703964, 524289, 3, 1703965, 524289, 3, 1703966, 524289, 3, 1703967, 524289, 3, 1638431, 524289, 2, 1638430, 524289, 3, 1638429, 524289, 2, 1638428, 524289, 3, 1769501, 327681, 11, 1703963, 524289, 3, 1638427, 524289, 2, 1572891, 524289, 2, 1572892, 524289, 2, 1572893, 524289, 3, 1572894, 524289, 2, 1572895, 524289, 2, 1507359, 524289, 3, 1507358, 524289, 2, 1507357, 524289, 2, 1507356, 524289, 2, 1507355, 524289, 3, 1441819, 524289, 2, 1441820, 524289, 3, 1441821, 524289, 2, 1441822, 524289, 3, 1441823, 524289, 3, 1376284, 2293761, 19, 1376285, 2293761, 19, 1376286, 2293761, 19)
 
 [node name="MiddleLayer" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1")
 format = 2
+layer_0/tile_data = PackedInt32Array(1441820, 1638401, 8, 1376284, 1638401, 7)
 
 [node name="Decorations" type="TileMap" parent="Environment"]
 tile_set = ExtResource("1")
 format = 2
-layer_0/tile_data = PackedInt32Array(1703967, 2228225, 8, 1638431, 2228225, 8, 1572895, 2228225, 8, 1507359, 2228225, 8, 1441823, 2228225, 8, 1703963, 2293761, 8, 1638427, 2293761, 8, 1572891, 2293761, 8, 1507355, 2293761, 8, 1441819, 2293761, 8, 1703966, 2359297, 8)
+layer_0/tile_data = PackedInt32Array(1703967, 2293761, 20, 1638431, 2293761, 19, 1572895, 2293761, 19, 1507359, 2293761, 19, 1441823, 2293761, 19, 1703963, 2293761, 20, 1638427, 2293761, 19, 1572891, 2293761, 19, 1507355, 2293761, 19, 1441819, 2293761, 19, 1703966, 2359297, 8, 1441820, 851969, 0, 1507358, 983041, 0, 1376283, 2293761, 19, 1376287, 2293761, 19, 1310747, 2228225, 20, 1310751, 2228225, 20, 1310748, 2228225, 20, 1310749, 2228225, 20, 1310750, 2228225, 20, 1638428, 1310721, 7, 1769500, 2228225, 20, 1835037, 2228225, 20, 1769502, 2228225, 20, 1835038, 2293761, 19, 1900574, 2293761, 19, 1966110, 2293761, 19, 2031646, 2293761, 19, 2097182, 2293761, 19, 2162718, 2293761, 19, 1900573, 2293761, 19, 1966109, 2293761, 19, 2031645, 2293761, 19, 2097181, 2293761, 19, 2162717, 2293761, 19, 1835036, 2293761, 19, 1900572, 2293761, 19, 1966108, 2293761, 19, 2031644, 2293761, 19, 2097180, 2293761, 19, 2162716, 2293761, 19, 2228252, 2293761, 19, 2293788, 2293761, 19, 2359324, 2293761, 19, 2424860, 2293761, 19, 2490396, 2293761, 19, 2228253, 2293761, 19, 2293789, 2293761, 19, 2359325, 2293761, 19, 2424861, 2293761, 19, 2490397, 2293761, 19, 2228254, 2293761, 19, 2293790, 2293761, 19, 2359326, 2293761, 19, 2424862, 2293761, 19, 2490398, 2293761, 19)
 
 [node name="TeleportFromHouse" parent="Environment" instance=ExtResource("4")]
-visible = false
-position = Vector2(480, 432)
+position = Vector2(472, 448)
 next_scene = "res://scenes/World.tscn"
 teleport_target = "HouseDoor"
 message = "Press SPACE to leave."
 
 [node name="TeleportTarget" type="Node2D" parent="Environment/TeleportFromHouse"]
+position = Vector2(0, -9)
 script = ExtResource("3_jlo5o")
 identifier = "MainEntry"
+
+[node name="GridAligner" type="Node" parent="Environment/TeleportFromHouse/TeleportTarget"]
+script = ExtResource("4_y6w8c")
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector2(472, 424)
