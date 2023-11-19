@@ -102,7 +102,10 @@ position = Vector2(1007, 200)
 
 [node name="Dialogue" parent="Environment/PathBlock2/FocusPoint" node_paths=PackedStringArray("dialogue_root") instance=ExtResource("7_v43s5")]
 dialogue_root = NodePath("PathIsBeingBlocked")
-message = "[path is blocked]"
+message = "[path is blocked]
+    
+   
+*Press 'SPACE' to examine*"
 
 [node name="CollisionShape2D" parent="Environment/PathBlock2/FocusPoint/Dialogue" index="0"]
 position = Vector2(12, -9)
