@@ -1,12 +1,12 @@
 [gd_scene load_steps=11 format=3 uid="uid://82ho2wsy1j2w"]
 
-[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="1_o7jmf"]
-[ext_resource type="Script" path="res://scripts/battle/enemy_ai/BasicChargerEnemyAI.gd" id="1_u6s6s"]
+[ext_resource type="Script" uid="uid://di0dqaae8xrcm" path="res://scripts/behaviors/GridAligner.gd" id="1_o7jmf"]
+[ext_resource type="Script" uid="uid://yobn01hj0ctc" path="res://scripts/battle/enemy_ai/BasicChargerEnemyAI.gd" id="1_u6s6s"]
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="2_tl3y3"]
-[ext_resource type="Script" path="res://scripts/battle/EnemyDamageable.gd" id="2_xllpf"]
-[ext_resource type="Script" path="res://scripts/battle/MelleeWeaponWithAutoattack.gd" id="4_j7tir"]
+[ext_resource type="Script" uid="uid://bmavfy54vg5n7" path="res://scripts/battle/EnemyDamageable.gd" id="2_xllpf"]
+[ext_resource type="Script" uid="uid://q2lpp368ocbi" path="res://scripts/battle/MelleeWeaponWithAutoattack.gd" id="4_j7tir"]
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="5_sjl15"]
-[ext_resource type="Script" path="res://scripts/battle/TweenedWeaponAnimation.gd" id="6_lp6ge"]
+[ext_resource type="Script" uid="uid://blwpbbay4ho77" path="res://scripts/battle/TweenedWeaponAnimation.gd" id="6_lp6ge"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 7.0

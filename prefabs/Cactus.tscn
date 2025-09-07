@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://dvq2c55s607ee"]
 
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="1"]
-[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="1_4cb2l"]
-[ext_resource type="Script" path="res://scripts/behaviors/CactusCollidable.gd" id="2_epf3k"]
+[ext_resource type="Script" uid="uid://di0dqaae8xrcm" path="res://scripts/behaviors/GridAligner.gd" id="1_4cb2l"]
+[ext_resource type="Script" uid="uid://cdsn5qcjf188i" path="res://scripts/behaviors/CactusCollidable.gd" id="2_epf3k"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 7.0

@@ -1,13 +1,13 @@
 [gd_scene load_steps=4 format=3 uid="uid://wxe7ausv4fne"]
 
-[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueBranchButton.gd" id="2_pyk0k"]
+[ext_resource type="Script" uid="uid://dmql6fo1reocy" path="res://scripts/gui/dialogue/DialogueBranchButton.gd" id="2_pyk0k"]
 [ext_resource type="FontFile" uid="uid://mpe86homv2rs" path="res://fonts/kenvector_future.ttf" id="3_cobni"]
 
 [sub_resource type="FontFile" id="FontFile_6oj7i"]
+fallbacks = Array[Font]([ExtResource("3_cobni")])
 subpixel_positioning = 0
 msdf_pixel_range = 14
 msdf_size = 128
-fallbacks = Array[Font]([ExtResource("3_cobni")])
 cache/0/16/0/ascent = 0.0
 cache/0/16/0/descent = 0.0
 cache/0/16/0/underline_position = 0.0

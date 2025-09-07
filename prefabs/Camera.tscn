@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b4t40w81b266p"]
 
-[ext_resource type="Script" path="res://scripts/camera/CameraFollowObject.gd" id="1_q12hl"]
-[ext_resource type="Script" path="res://scripts/camera/CameraEffects.gd" id="2_cfj6t"]
+[ext_resource type="Script" uid="uid://il02fnf634cj" path="res://scripts/camera/CameraFollowObject.gd" id="1_q12hl"]
+[ext_resource type="Script" uid="uid://dc4nfmtgt4j54" path="res://scripts/camera/CameraEffects.gd" id="2_cfj6t"]
 
 [node name="Camera2D" type="Camera2D"]
 position = Vector2(696, 392)

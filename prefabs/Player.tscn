@@ -1,15 +1,15 @@
 [gd_scene load_steps=13 format=3 uid="uid://cnly8rx3dgsy4"]
 
 [ext_resource type="Texture2D" uid="uid://dlo360g163kto" path="res://sprites/characters/roguelikeChar_transparent.png" id="1"]
-[ext_resource type="Script" path="res://scripts/player/PlayerBehavior.gd" id="1_h3icm"]
-[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="2_75y05"]
-[ext_resource type="Script" path="res://scripts/teleportation/PlayerTeleportable.gd" id="4_jbewf"]
-[ext_resource type="Script" path="res://scripts/player/PlayerDamageable.gd" id="4_v15nq"]
-[ext_resource type="Script" path="res://scripts/player/PlayerRespawnable.gd" id="6_jpjee"]
+[ext_resource type="Script" uid="uid://cgvcj3tmaxqjh" path="res://scripts/player/PlayerBehavior.gd" id="1_h3icm"]
+[ext_resource type="Script" uid="uid://di0dqaae8xrcm" path="res://scripts/behaviors/GridAligner.gd" id="2_75y05"]
+[ext_resource type="Script" uid="uid://xssdsa0gqtf8" path="res://scripts/teleportation/PlayerTeleportable.gd" id="4_jbewf"]
+[ext_resource type="Script" uid="uid://3u7v8j1y8n3i" path="res://scripts/player/PlayerDamageable.gd" id="4_v15nq"]
+[ext_resource type="Script" uid="uid://eafjks8betm4" path="res://scripts/player/PlayerRespawnable.gd" id="6_jpjee"]
 [ext_resource type="PackedScene" uid="uid://bt84vjtaqjpt0" path="res://prefabs/DialogueMessage.tscn" id="7_pkhpu"]
 [ext_resource type="PackedScene" uid="uid://cc54ydo4qvnll" path="res://prefabs/DialogueBox.tscn" id="8_c0h85"]
-[ext_resource type="Script" path="res://scripts/player/PlayerMelleeWeapon.gd" id="9_b7pc7"]
-[ext_resource type="Script" path="res://scripts/battle/TweenedWeaponAnimation.gd" id="10_wkw31"]
+[ext_resource type="Script" uid="uid://d2pj5putpsqe1" path="res://scripts/player/PlayerMelleeWeapon.gd" id="9_b7pc7"]
+[ext_resource type="Script" uid="uid://blwpbbay4ho77" path="res://scripts/battle/TweenedWeaponAnimation.gd" id="10_wkw31"]
 
 [sub_resource type="CapsuleShape2D" id="1"]
 radius = 8.62

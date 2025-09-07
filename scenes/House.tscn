@@ -3,9 +3,9 @@
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1"]
 [ext_resource type="PackedScene" uid="uid://b4t40w81b266p" path="res://prefabs/Camera.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cnly8rx3dgsy4" path="res://prefabs/Player.tscn" id="3"]
-[ext_resource type="Script" path="res://scripts/teleportation/TeleportTarget.gd" id="3_jlo5o"]
+[ext_resource type="Script" uid="uid://bmsy7ypt56iwe" path="res://scripts/teleportation/TeleportTarget.gd" id="3_jlo5o"]
 [ext_resource type="PackedScene" uid="uid://h0pjed41lu5b" path="res://prefabs/Teleport.tscn" id="4"]
-[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="4_y6w8c"]
+[ext_resource type="Script" uid="uid://di0dqaae8xrcm" path="res://scripts/behaviors/GridAligner.gd" id="4_y6w8c"]
 
 [node name="House" type="Node2D"]
 

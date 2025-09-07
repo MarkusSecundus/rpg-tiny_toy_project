@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://bmdeddq4vad76"]
 
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="1"]
-[ext_resource type="Script" path="res://scripts/gui/InfoPanel.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="2_dt5vk"]
+[ext_resource type="Script" uid="uid://h5ou4jsqklys" path="res://scripts/gui/InfoPanel.gd" id="2"]
+[ext_resource type="Script" uid="uid://di0dqaae8xrcm" path="res://scripts/behaviors/GridAligner.gd" id="2_dt5vk"]
 [ext_resource type="PackedScene" uid="uid://u4d52vkyyiqa" path="res://prefabs/PrettyLabel.tscn" id="5_0m4qc"]
 
 [sub_resource type="CircleShape2D" id="1"]

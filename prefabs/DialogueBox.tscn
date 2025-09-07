@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://cc54ydo4qvnll"]
 
-[ext_resource type="Script" path="res://scripts/gui/PrettyLabel.gd" id="1_n3lo6"]
+[ext_resource type="Script" uid="uid://ctkx7yf8j0qbm" path="res://scripts/gui/PrettyLabel.gd" id="1_n3lo6"]
 [ext_resource type="Texture2D" uid="uid://5aychnrs15bo" path="res://sprites/ui/UIbg.png" id="2_5u4yf"]
 [ext_resource type="FontFile" uid="uid://mpe86homv2rs" path="res://fonts/kenvector_future.ttf" id="3_1rgph"]
 

@@ -1,24 +1,24 @@
 [gd_scene load_steps=26 format=3 uid="uid://bbyhsruq2lju3"]
 
 [ext_resource type="TileSet" uid="uid://wims2spvuw0l" path="res://WorldTileset.tres" id="1_4x1x4"]
-[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueSimpleCondition.gd" id="4_2j133"]
+[ext_resource type="Script" uid="uid://t7phoj86cef5" path="res://scripts/gui/dialogue/DialogueSimpleCondition.gd" id="4_2j133"]
 [ext_resource type="PackedScene" uid="uid://cnly8rx3dgsy4" path="res://prefabs/Player.tscn" id="4_gey42"]
 [ext_resource type="PackedScene" uid="uid://b4t40w81b266p" path="res://prefabs/Camera.tscn" id="5_3rbs5"]
-[ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetObjectVisible.gd" id="5_eq1ja"]
+[ext_resource type="Script" uid="uid://c4hnsnirf233w" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetObjectVisible.gd" id="5_eq1ja"]
 [ext_resource type="PackedScene" uid="uid://c0c846n847nfu" path="res://prefabs/InfoPanelProp.tscn" id="6_80bik"]
 [ext_resource type="PackedScene" uid="uid://begep06p2tej6" path="res://prefabs/Dialogue.tscn" id="7_v43s5"]
 [ext_resource type="PackedScene" uid="uid://bt84vjtaqjpt0" path="res://prefabs/DialogueMessage.tscn" id="8_c0um4"]
 [ext_resource type="PackedScene" uid="uid://l1qjbqjc78b6" path="res://prefabs/DialogueBranch.tscn" id="9_grff7"]
 [ext_resource type="PackedScene" uid="uid://wxe7ausv4fne" path="res://prefabs/DialogueChoiceButton.tscn" id="10_jnj37"]
-[ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionChangeRoot.gd" id="11_4674h"]
-[ext_resource type="Script" path="res://scripts/game_events/ClearAnObstacle.gd" id="12_426do"]
-[ext_resource type="Script" path="res://scripts/game_events/SetPlayerWalkingPolicy.gd" id="13_oc6w6"]
-[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueRandomChoice.gd" id="14_m381e"]
-[ext_resource type="Script" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
-[ext_resource type="Script" path="res://scripts/game_events/TeleportDialogueAction.gd" id="19_4qi1t"]
-[ext_resource type="Script" path="res://scripts/game_events/SetWeaponAvailable.gd" id="19_7pn3u"]
+[ext_resource type="Script" uid="uid://dh5r7alr84qrw" path="res://scripts/gui/dialogue/simple_actions/DialogueActionChangeRoot.gd" id="11_4674h"]
+[ext_resource type="Script" uid="uid://dp0y5xb4lpl26" path="res://scripts/game_events/ClearAnObstacle.gd" id="12_426do"]
+[ext_resource type="Script" uid="uid://b05n2wnoa2jys" path="res://scripts/game_events/SetPlayerWalkingPolicy.gd" id="13_oc6w6"]
+[ext_resource type="Script" uid="uid://sdg7kwsombmd" path="res://scripts/gui/dialogue/DialogueRandomChoice.gd" id="14_m381e"]
+[ext_resource type="Script" uid="uid://doruh6v780jdp" path="res://scripts/gui/dialogue/simple_actions/DialogueActionSetSimpleCondition.gd" id="15_hs1lv"]
+[ext_resource type="Script" uid="uid://dng1fxcaa7rud" path="res://scripts/game_events/TeleportDialogueAction.gd" id="19_4qi1t"]
+[ext_resource type="Script" uid="uid://dkx0oj1dw3tlc" path="res://scripts/game_events/SetWeaponAvailable.gd" id="19_7pn3u"]
 [ext_resource type="PackedScene" uid="uid://bx4simgypegg7" path="res://prefabs/SpawnPoint.tscn" id="19_ho61u"]
-[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueSignalsReceivedCondition.gd" id="19_si6xr"]
+[ext_resource type="Script" uid="uid://dgitsc5hnocfj" path="res://scripts/gui/dialogue/DialogueSignalsReceivedCondition.gd" id="19_si6xr"]
 [ext_resource type="PackedScene" uid="uid://ds8leq4e402x" path="res://scenes/World.tscn" id="20_j70ne"]
 [ext_resource type="PackedScene" uid="uid://82ho2wsy1j2w" path="res://prefabs/CactusEnemy.tscn" id="20_pvcjb"]
 
@@ -27,19 +27,17 @@ radius = 30.5245
 height = 197.421
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l4ao2"]
+particle_flag_disable_z = true
 emission_shape = 1
 emission_sphere_radius = 17.21
-particle_flag_disable_z = true
 direction = Vector3(0, -1, 0)
 spread = 180.0
 flatness = 0.55
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 10.0
 initial_velocity_max = 10.0
 angular_velocity_min = 25.15
 angular_velocity_max = 62.88
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
+gravity = Vector3(0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_peicn"]
 size = Vector2(19, 13)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://c0c846n847nfu"]
 
-[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="1_jih0j"]
+[ext_resource type="Script" uid="uid://di0dqaae8xrcm" path="res://scripts/behaviors/GridAligner.gd" id="1_jih0j"]
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="2_hgia3"]
 
 [sub_resource type="CircleShape2D" id="1"]

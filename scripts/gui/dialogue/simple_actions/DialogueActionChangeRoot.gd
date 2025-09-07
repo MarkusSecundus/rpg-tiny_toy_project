@@ -1,7 +1,7 @@
 extends DialogueAction
 
 @export var new_root: IDialogue;
-@export_multiline var new_message;
+@export_multiline var new_message: String;
 @export var dialogue_object: DialogueStart;
 
 func action_on_complete()->void:

@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://begep06p2tej6"]
 
-[ext_resource type="Script" path="res://scripts/gui/dialogue/DialogueStart.gd" id="2_4xuos"]
+[ext_resource type="Script" uid="uid://bm6by2dfkhxxk" path="res://scripts/gui/dialogue/DialogueStart.gd" id="2_4xuos"]
 [ext_resource type="PackedScene" uid="uid://u4d52vkyyiqa" path="res://prefabs/PrettyLabel.tscn" id="2_uuiv7"]
 [ext_resource type="PackedScene" uid="uid://cc54ydo4qvnll" path="res://prefabs/DialogueBox.tscn" id="3_shohd"]
 

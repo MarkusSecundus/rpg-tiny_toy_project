@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://c0c846n847nfu" path="res://prefabs/InfoPanelProp.tscn" id="1_w6enk"]
 [ext_resource type="PackedScene" uid="uid://begep06p2tej6" path="res://prefabs/Dialogue.tscn" id="2_tv482"]
-[ext_resource type="Script" path="res://scripts/battle/spawning/SetSpawnPointDialogueAction.gd" id="3_ya3a7"]
+[ext_resource type="Script" uid="uid://b208lxwxss3ev" path="res://scripts/battle/spawning/SetSpawnPointDialogueAction.gd" id="3_ya3a7"]
 [ext_resource type="PackedScene" uid="uid://bt84vjtaqjpt0" path="res://prefabs/DialogueMessage.tscn" id="4_g7a2y"]
-[ext_resource type="Script" path="res://scripts/behaviors/GridAligner.gd" id="5_f2m5u"]
+[ext_resource type="Script" uid="uid://di0dqaae8xrcm" path="res://scripts/behaviors/GridAligner.gd" id="5_f2m5u"]
 [ext_resource type="Texture2D" uid="uid://cwgsnyy8ditkf" path="res://sprites/pack/roguelikeSheet_transparent.png" id="6_irdar"]
 
 [node name="SpawnPoint" instance=ExtResource("1_w6enk")]

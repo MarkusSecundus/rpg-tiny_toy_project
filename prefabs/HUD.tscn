@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dv56awnyt3ei5"]
 
-[ext_resource type="Script" path="res://scripts/gui/HudController.gd" id="1_ab4ul"]
+[ext_resource type="Script" uid="uid://b7gra72bi8lch" path="res://scripts/gui/HudController.gd" id="1_ab4ul"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fihxs"]
 bg_color = Color(0.878431, 0.717647, 0, 1)
